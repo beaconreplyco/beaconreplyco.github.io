@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo en vivo BeaconReply — De mensaje de WhatsApp a cita agendada en segundos</title>
+  <meta name="description" content="Demo interactiva de BeaconReply para Colombia: elija su sector y vea cómo un mensaje de WhatsApp o de la web recibe respuesta en segundos, se califica y termina en una cita o reserva, con aviso al dueño.">
+  <meta name="theme-color" content="#0b1a3a">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg></span><span data-brand>BeaconReply</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menú</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../#how">Cómo funciona</a></li>
+        <li><a href="../#industries">Sectores</a></li>
+        <li><a href="../#pricing">Precios</a></li>
+        <li><a href="../#calculator">Calculadora</a></li>
+        <li><a class="lang-toggle" href="../../demo/" hreflang="en" lang="en">English (USD)</a></li>
+        <li><a class="btn btn-primary btn-sm" href="../#request">Piloto $190.000 COP</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="demo-hero">
+      <div class="container">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Demo interactiva · negocios de ejemplo ficticios · Colombia</p>
+        <h1>Vea cómo un mensaje de WhatsApp se convierte en una cita agendada</h1>
+        <p>Elija su sector y presione reproducir. A la izquierda verá el chat del cliente y a la derecha los avisos que recibe el dueño: mensaje entrante fuera de horario → respuesta automática en segundos → calificación con IA 24/7 → cita o reserva confirmada.</p>
+      </div>
+    </section>
+
+    <div class="container demo-main">
+      <div class="industry-tabs" id="industryTabs" role="tablist" aria-label="Elija un sector"></div>
+
+      <div class="demo-shell">
+        <aside class="panel" aria-label="Controles de la demo">
+          <h2 style="font-size:1.05rem;margin-bottom:4px" id="industryTitle">Hotel Boutique</h2>
+          <div class="biz-card"><b id="bizName">—</b><small id="bizMeta">—</small></div>
+          <p class="field-label" id="scenarioLabel">Escenario</p>
+          <div class="scenario-list" id="scenarioList" role="group" aria-labelledby="scenarioLabel"></div>
+          <div class="controls">
+            <button type="button" class="btn btn-primary btn-sm" id="playBtn">▶ Reproducir simulación</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetBtn">↺ Reiniciar</button>
+          </div>
+          <label class="speed"><input type="checkbox" id="fastMode"> Reproducción rápida</label>
+          <div class="progress" aria-label="Progreso de la simulación">
+            <div class="p-step" data-stage="1"><span class="n">1</span> Mensaje entrante</div>
+            <div class="p-step" data-stage="2"><span class="n">2</span> Respuesta automática (&lt;10 s)</div>
+            <div class="p-step" data-stage="3"><span class="n">3</span> Calificación con IA</div>
+            <div class="p-step" data-stage="4"><span class="n">4</span> Cita confirmada y aviso al dueño</div>
+          </div>
+          <p class="demo-status" id="simStatus" role="status" aria-live="polite">Listo. Presione “Reproducir simulación”.</p>
+        </aside>
+
+        <div>
+          <div class="sim-grid">
+            <section class="sim-col" aria-label="Chat del cliente">
+              <h2>💬 Chat del cliente <span class="clock" id="callerClock">—</span></h2>
+              <div class="chat" id="chat">
+                <div class="chat-head"><span class="av" id="bizInitial">H</span><div><b id="chatBiz">—</b><small id="chatChannel">WhatsApp · asistente automático</small></div></div>
+                <div class="owner-empty" id="chatEmpty" style="color:#7b879c">Presione reproducir para simular un mensaje entrante.</div>
+              </div>
+            </section>
+            <section class="sim-col" aria-label="Avisos al dueño">
+              <h2>🔔 Avisos al dueño <span class="clock" id="ownerName">—</span></h2>
+              <div class="owner-phone" id="ownerFeed">
+                <div class="owner-head"><span>BeaconReply</span><span id="ownerClock">—</span></div>
+                <div class="owner-empty" id="ownerEmpty">Aquí aparecerán los avisos al dueño.</div>
+              </div>
+            </section>
+          </div>
+
+          <details class="crm crm-details" style="margin-top:18px">
+            <summary>Ver el registro creado para este cliente (JSON)</summary>
+            <pre id="crmJson">// Reproduzca la simulación para generar el registro.</pre>
+          </details>
+        </div>
+      </div>
+
+      <div class="panel demo-cta">
+        <div>
+          <h2 style="margin-bottom:6px">¿Quiere esto respondiendo sus mensajes de WhatsApp?</h2>
+          <p style="margin:0;color:var(--muted)">Piloto Express 7 días · <b>$190.000 COP (pago único)</b> · configuración en 24–48 horas · sin contrato ni permanencia. Luego Plan Base $350.000 COP/mes o Plan Growth $600.000 COP/mes. Pago en pesos por Bre-B a la llave <b>@ARQGERMANMARROQUIN</b> ($0 comisión).</p>
+        </div>
+        <div class="controls">
+          <a class="btn btn-primary" href="../#request">Iniciar el piloto de $190.000 COP</a>
+          <a class="btn btn-secondary" href="mailto:beaconreply.co@gmail.com" data-contact-email>Escríbanos</a>
+        </div>
+      </div>
+      <p class="note" style="margin-top:16px">Solo es una simulación: todos los negocios y clientes son ficticios, y nada de lo que haga aquí se envía a ningún lado. Los tiempos de respuesta mostrados son simulados. Por favor no escriba información de salud.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong><span data-brand>BeaconReply</span> · Valledupar, Cesar, Colombia</strong><p>Demo interactiva del producto con negocios de ejemplo ficticios.</p></div>
+      <div><h4>Producto</h4><ul><li><a href="../">Volver al sitio</a></li><li><a href="../#pricing">Precios</a></li><li><a href="../#request">Solicitar el piloto</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="mailto:beaconreply.co@gmail.com" data-contact-email>beaconreply.co@gmail.com</a></li></ul></div>
+    </div>
+    <div class="container"><p class="footer-note">© <span id="year">2026</span> <span data-brand>BeaconReply</span> · Valledupar, Cesar, Colombia. BeaconReply no recoge información de salud.</p></div>
+  </footer>
+  <script src="../site-config.js" defer></script>
+  <script src="../lead-engine.js" defer></script>
+  <script src="../common.js" defer></script>
+  <script src="../demo.js" defer></script>
+</body>
+</html>

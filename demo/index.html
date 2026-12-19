@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeaconReply Live Demo — Missed Call to Booked Job in Seconds</title>
+  <meta name="description" content="Interactive BeaconReply demo: pick your industry and watch a missed call become an instant SMS reply, a qualified lead and a booked-job notification.">
+  <meta name="theme-color" content="#0b1a3a">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg></span><span data-brand>BeaconReply</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../#how">How it works</a></li>
+        <li><a href="../#industries">Industries</a></li>
+        <li><a href="../#pricing">Pricing</a></li>
+        <li><a href="../#calculator">ROI calculator</a></li>
+        <li><a class="lang-toggle" href="../es/demo/" hreflang="es" lang="es">Español (CO)</a></li>
+        <li><a class="btn btn-primary btn-sm" href="../#request">Start $199 pilot</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="demo-hero">
+      <div class="container">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Interactive demo · fictional sample businesses</p>
+        <h1>Watch a missed call become a booked job</h1>
+        <p>Choose your industry and press play. You'll see the caller's phone on the left and your owner notifications on the right: missed call → SMS auto-reply in under 10 seconds → lead qualification → booked-job alert.</p>
+      </div>
+    </section>
+
+    <div class="container demo-main">
+      <div class="industry-tabs" id="industryTabs" role="tablist" aria-label="Choose an industry"></div>
+
+      <div class="demo-shell">
+        <aside class="panel" aria-label="Demo controls">
+          <h2 style="font-size:1.05rem;margin-bottom:4px" id="industryTitle">Roofing</h2>
+          <div class="biz-card"><b id="bizName">—</b><small id="bizMeta">—</small></div>
+          <p class="field-label" id="scenarioLabel">Scenario</p>
+          <div class="scenario-list" id="scenarioList" role="group" aria-labelledby="scenarioLabel"></div>
+          <div class="controls">
+            <button type="button" class="btn btn-primary btn-sm" id="playBtn">▶ Play simulation</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetBtn">↺ Reset</button>
+          </div>
+          <label class="speed"><input type="checkbox" id="fastMode"> Faster playback</label>
+          <div class="progress" aria-label="Simulation progress">
+            <div class="p-step" data-stage="1"><span class="n">1</span> Missed call</div>
+            <div class="p-step" data-stage="2"><span class="n">2</span> SMS auto-reply (&lt;10s)</div>
+            <div class="p-step" data-stage="3"><span class="n">3</span> Lead qualification</div>
+            <div class="p-step" data-stage="4"><span class="n">4</span> Booked-job notification</div>
+          </div>
+          <p class="demo-status" id="simStatus" role="status" aria-live="polite">Ready. Press “Play simulation”.</p>
+        </aside>
+
+        <div>
+          <div class="sim-grid">
+            <section class="sim-col" aria-label="Caller's phone">
+              <h2>📱 Caller's phone <span class="clock" id="callerClock">—</span></h2>
+              <div class="chat" id="chat">
+                <div class="chat-head"><span class="av" id="bizInitial">N</span><div><b id="chatBiz">—</b><small>Text message · automated</small></div></div>
+                <div class="owner-empty" id="chatEmpty" style="color:#7b879c">Press play to simulate an incoming call.</div>
+              </div>
+            </section>
+            <section class="sim-col" aria-label="Owner notifications">
+              <h2>🔔 Owner alerts <span class="clock" id="ownerName">—</span></h2>
+              <div class="owner-phone" id="ownerFeed">
+                <div class="owner-head"><span>BeaconReply</span><span id="ownerClock">—</span></div>
+                <div class="owner-empty" id="ownerEmpty">Owner alerts will appear here.</div>
+              </div>
+            </section>
+          </div>
+
+          <details class="crm crm-details" style="margin-top:18px">
+            <summary>View the CRM record created for this lead (JSON)</summary>
+            <pre id="crmJson">// Run the simulation to generate the record.</pre>
+          </details>
+        </div>
+      </div>
+
+      <div class="panel demo-cta">
+        <div>
+          <h2 style="margin-bottom:6px">Want this answering your missed calls?</h2>
+          <p style="margin:0;color:var(--muted)">7-Day Express Pilot · <b>$199 one-time</b> · live in 24 hours · no contracts. Then Starter $350/mo, Growth $600/mo or Pro $1,000/mo. USD billing by US ACH or invoice.</p>
+        </div>
+        <div class="controls">
+          <a class="btn btn-primary" href="../#request">Start the $199 pilot</a>
+          <a class="btn btn-secondary" href="mailto:beaconreply.co@gmail.com" data-contact-email>Email us</a>
+        </div>
+      </div>
+      <p class="note" style="margin-top:16px">Simulation only: all businesses, callers and phone numbers are fictional, and nothing you do here is sent anywhere. Response times shown are simulated. Please don't enter health or medical information.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong data-brand>BeaconReply</strong><p>Interactive product demo with fictional sample businesses.</p></div>
+      <div><h4>Product</h4><ul><li><a href="../">Back to the site</a></li><li><a href="../#pricing">Pricing</a></li><li><a href="../#request">Start the $199 pilot</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:beaconreply.co@gmail.com" data-contact-email>beaconreply.co@gmail.com</a></li></ul></div>
+    </div>
+    <div class="container"><p class="footer-note">© <span id="year">2026</span> <span data-brand>BeaconReply</span>. BeaconReply does not collect health or medical information.</p></div>
+  </footer>
+  <script src="../site-config.js" defer></script>
+  <script src="../lead-engine.js" defer></script>
+  <script src="../common.js" defer></script>
+  <script src="../demo.js" defer></script>
+</body>
+</html>
