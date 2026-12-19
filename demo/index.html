@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BeaconReply Live Demo — Missed Call to Booked Job in Seconds</title>
-  <meta name="description" content="Interactive BeaconReply demo: pick your industry and watch a missed call become an instant SMS reply, a qualified lead and a booked-job notification.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BeaconReply Live Demo — Try the assistant with your own business</title>
+  <meta name="description" content="Interactive BeaconReply demo: enter your business name, city and industry, type like a customer would, and see how the assistant replies, qualifies and builds the lead card.">
   <meta name="theme-color" content="#0A0F1E">
   <meta name="robots" content="noindex, nofollow">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -17,106 +17,143 @@
   <meta name="apple-mobile-web-app-title" content="BeaconReply">
   <meta property="og:image" content="https://beaconreplyco.github.io/assets/logo-512.png">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="/upgrade.css">
 </head>
-<body>
+<body class="demo-page" data-lang="en">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="../"><span class="brand-mark"><img src="/assets/logo-192.png" alt="BeaconReply" width="36" height="36" style="border-radius:9px;display:block;"></span><span data-brand>BeaconReply</span></a>
+      <a class="brand" href="./"><span class="brand-mark"><img src="/assets/logo-192.png" alt="BeaconReply" width="36" height="36" style="border-radius:9px;display:block;"></span><span data-brand>BeaconReply</span></a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="../#how">How it works</a></li>
-        <li><a href="../#industries">Industries</a></li>
-        <li><a href="../#pricing">Pricing</a></li>
-        <li><a href="../#calculator">ROI calculator</a></li>
-        <li><a class="lang-toggle" href="../es/demo/" hreflang="es" lang="es">Español (CO)</a></li>
-        <li><a class="btn btn-primary btn-sm" href="../#request">Start $199 pilot</a></li>
+        <li><a href="./">Home</a></li>
+        <li><a href="./#pricing">Pricing</a></li>
+        <li><a href="./#calculator">Estimator</a></li>
+        <li><a href="./#faq">FAQ</a></li>
+        <li><a class="lang-toggle" href="./es/demo/" hreflang="es" lang="es">Español (CO)</a></li>
+        <li><a class="btn btn-primary btn-sm" href="./#request">Start $199 pilot</a></li>
       </ul>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="demo-hero">
+    <section class="demo-hero demo-hero-compact">
       <div class="container">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Interactive demo · fictional sample businesses</p>
-        <h1>Watch a missed call become a booked job</h1>
-        <p>Choose your industry and press play. You'll see the caller's phone on the left and your owner notifications on the right: missed call → SMS auto-reply in under 10 seconds → lead qualification → booked-job alert.</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Interactive demo · local simulation in your browser</p>
+        <h1>Try the assistant <span class="grad">with your own business</span></h1>
+        <p>Enter your business name, city and industry. Then type the way a customer would — pricing, booking, emergencies, hours — and see the reply and the lead card you would receive.</p>
       </div>
     </section>
 
-    <div class="container demo-main">
-      <div class="industry-tabs" id="industryTabs" role="tablist" aria-label="Choose an industry"></div>
-
-      <div class="demo-shell">
-        <aside class="panel" aria-label="Demo controls">
-          <h2 style="font-size:1.05rem;margin-bottom:4px" id="industryTitle">Roofing</h2>
-          <div class="biz-card"><b id="bizName">—</b><small id="bizMeta">—</small></div>
-          <p class="field-label" id="scenarioLabel">Scenario</p>
-          <div class="scenario-list" id="scenarioList" role="group" aria-labelledby="scenarioLabel"></div>
-          <div class="controls">
-            <button type="button" class="btn btn-primary btn-sm" id="playBtn">▶ Play simulation</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="resetBtn">↺ Reset</button>
+    <div class="container live-wrap">
+      <section class="setup-card" aria-labelledby="setupTitle">
+        <div class="setup-head">
+          <div>
+            <h2 id="setupTitle">1. Set up your business</h2>
+            <p class="muted-sm">Changes apply to the chat instantly. Everything stays in your browser.</p>
           </div>
-          <label class="speed"><input type="checkbox" id="fastMode"> Faster playback</label>
-          <div class="progress" aria-label="Simulation progress">
-            <div class="p-step" data-stage="1"><span class="n">1</span> Missed call</div>
-            <div class="p-step" data-stage="2"><span class="n">2</span> SMS auto-reply (&lt;10s)</div>
-            <div class="p-step" data-stage="3"><span class="n">3</span> Lead qualification</div>
-            <div class="p-step" data-stage="4"><span class="n">4</span> Booked-job notification</div>
-          </div>
-          <p class="demo-status" id="simStatus" role="status" aria-live="polite">Ready. Press “Play simulation”.</p>
-        </aside>
-
-        <div>
-          <div class="sim-grid">
-            <section class="sim-col" aria-label="Caller's phone">
-              <h2>📱 Caller's phone <span class="clock" id="callerClock">—</span></h2>
-              <div class="chat" id="chat">
-                <div class="chat-head"><span class="av" id="bizInitial">N</span><div><b id="chatBiz">—</b><small>Text message · automated</small></div></div>
-                <div class="owner-empty" id="chatEmpty" style="color:#7b879c">Press play to simulate an incoming call.</div>
-              </div>
-            </section>
-            <section class="sim-col" aria-label="Owner notifications">
-              <h2>🔔 Owner alerts <span class="clock" id="ownerName">—</span></h2>
-              <div class="owner-phone" id="ownerFeed">
-                <div class="owner-head"><span>BeaconReply</span><span id="ownerClock">—</span></div>
-                <div class="owner-empty" id="ownerEmpty">Owner alerts will appear here.</div>
-              </div>
-            </section>
-          </div>
-
-          <details class="crm crm-details" style="margin-top:18px">
-            <summary>View the CRM record created for this lead (JSON)</summary>
-            <pre id="crmJson">// Run the simulation to generate the record.</pre>
-          </details>
+          <button type="button" class="btn btn-secondary btn-sm setup-toggle" id="setupToggle" aria-expanded="true" aria-controls="setupBody">Hide</button>
         </div>
+        <div class="preset-row" role="group" aria-label="Quick presets">
+          <span class="preset-label">Quick presets:</span>
+          <div class="preset-chips" id="presetChips"></div>
+        </div>
+        <div class="setup-body" id="setupBody">
+          <div class="setup-grid">
+            <div class="field"><label for="cfgName">Business name</label><input type="text" id="cfgName" maxlength="60" autocomplete="organization" placeholder="e.g. Summit Plumbing Co."></div>
+            <div class="field"><label for="cfgCity">City</label><input type="text" id="cfgCity" maxlength="50" placeholder="e.g. Austin, TX"></div>
+            <div class="field"><label for="cfgIndustry">Industry</label><select id="cfgIndustry"></select></div>
+            <div class="field"><label for="cfgHours">Business hours</label><input type="text" id="cfgHours" maxlength="90" placeholder="e.g. Mon–Sat 7:00 AM – 6:00 PM"></div>
+            <div class="field full"><label for="cfgServices">Services and reference prices <span class="opt">(optional)</span></label><textarea id="cfgServices" rows="2" maxlength="220" placeholder="e.g. Drain cleaning from $149; water heater install quoted on site"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="live-grid">
+        <section class="chat-app" aria-label="Test chat">
+          <div class="chat-app-head">
+            <span class="av" id="chatAv" aria-hidden="true">B</span>
+            <div class="chat-app-title"><b id="chatBizName">Your business</b><small><span class="online-dot" aria-hidden="true"></span> BeaconReply assistant · replies instantly</small></div>
+            <button type="button" class="icon-btn" id="resetChatTop" aria-label="Reset chat" title="Reset chat">↺</button>
+          </div>
+          <div class="chat-app-body" id="chatBody" role="log" aria-live="polite" aria-label="Conversation"></div>
+          <div class="suggest-row" id="suggestRow" aria-label="Example messages"></div>
+          <form class="chat-input-bar" id="chatForm" autocomplete="off">
+            <label class="visually-hidden" for="chatInput">Type a message as if you were a customer</label>
+            <input type="text" id="chatInput" maxlength="300" placeholder="Type like a customer…" enterkeyhint="send">
+            <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">➤</button>
+          </form>
+        </section>
+
+        <aside class="lead-panel" aria-labelledby="leadTitle">
+          <div class="lead-card" id="leadCard">
+            <div class="lead-head">
+              <h2 id="leadTitle">📋 Lead card</h2>
+              <span class="status-pill st-new" id="leadStatus">No conversation yet</span>
+            </div>
+            <p class="muted-sm">Built live from what the customer types. This is the summary you would receive.</p>
+            <dl class="lead-dl">
+              <div><dt>Business</dt><dd id="leadBiz">—</dd></div>
+              <div><dt>Name</dt><dd id="leadName">—</dd></div>
+              <div><dt>Need</dt><dd id="leadNeed">—</dd></div>
+              <div><dt>Urgency</dt><dd id="leadUrgency">—</dd></div>
+              <div><dt>Suggested time</dt><dd id="leadSlot">—</dd></div>
+              <div><dt>Canal</dt><dd>Phone / SMS / web (simulated)</dd></div>
+            </dl>
+          </div>
+          <div class="lead-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="copyTranscript">📋 Copy transcript + setup</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="downloadTranscript">⬇ Download .txt</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetChat">↺ Reset conversation</button>
+            <a class="btn btn-primary btn-sm" id="pilotFromDemo" href="./#request">Start the $199 pilot</a>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          </div>
+          <details class="try-list">
+            <summary>Things to try</summary>
+            <ul>
+              <li>“How much does it cost?” → pricing with your services</li>
+              <li>“Do you have availability tomorrow?” → booking</li>
+              <li>“This is an emergency” → flagged as urgent</li>
+              <li>“Where are you located?” / “What are your hours?”</li>
+              <li>“I want to talk to a person”</li>
+              <li>“I need to cancel my appointment”</li>
+            </ul>
+          </details>
+        </aside>
       </div>
+
+      <p class="note demo-note"><b>Transparency:</b> this demo is a simulation that runs on local rules in your browser; it is not connected to an AI model, sends nothing to any server and stores nothing outside this device. Response times shown are simulated. The real assistant is configured with your services, prices and rules that you approve. Please don't type sensitive personal or health information.</p>
 
       <div class="panel demo-cta">
         <div>
-          <h2 style="margin-bottom:6px">Want this answering your missed calls?</h2>
-          <p style="margin:0;color:var(--muted)">7-Day Express Pilot · <b>$199 one-time</b> · live in 24 hours · no contracts. Then Starter $350/mo, Growth $600/mo or Pro $1,000/mo. USD billing by US ACH or invoice.</p>
+          <h2 style="margin-bottom:6px">Want this answering your calls and messages?</h2>
+          <p style="margin:0;color:var(--muted)">7-Day Express Pilot · <b>$199 one-time</b> · setup in 24–48 hours · no contract or long-term lock-in. Then Starter $350/mo, Growth $600/mo or Pro $1,000/mo. Paid in USD by US ACH or wire against an invoice.</p>
         </div>
         <div class="controls">
-          <a class="btn btn-primary" href="../#request">Start the $199 pilot</a>
+          <a class="btn btn-primary" href="./#request">Start the $199 pilot</a>
           <a class="btn btn-secondary" href="mailto:beaconreply.co@gmail.com" data-contact-email>Email us</a>
         </div>
       </div>
-      <p class="note" style="margin-top:16px">Simulation only: all businesses, callers and phone numbers are fictional, and nothing you do here is sent anywhere. Response times shown are simulated. Please don't enter health or medical information.</p>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div><strong data-brand>BeaconReply</strong><p>Interactive product demo with fictional sample businesses.</p></div>
-      <div><h4>Product</h4><ul><li><a href="../">Back to the site</a></li><li><a href="../#pricing">Pricing</a></li><li><a href="../#request">Start the $199 pilot</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:beaconreply.co@gmail.com" data-contact-email>beaconreply.co@gmail.com</a></li></ul></div>
+      <div><strong><span data-brand>BeaconReply</span> · Valledupar, Cesar, Colombia</strong><p>Operated by BeaconReply (German Marroquin Daza · Valledupar, Colombia) · bilingual EN/ES team.</p></div>
+      <div><h4>Producto</h4><ul><li><a href="../">Volver al sitio</a></li><li><a href="./#pricing">Pricing</a></li><li><a href="../#request">Solicitar el piloto</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="mailto:beaconreply.co@gmail.com" data-contact-email>beaconreply.co@gmail.com</a></li></ul></div>
     </div>
-    <div class="container"><p class="footer-note">© <span id="year">2026</span> <span data-brand>BeaconReply</span>. BeaconReply does not collect health or medical information.</p></div>
+    <div class="container"><p class="footer-note">© <span id="year">2026</span> <span data-brand>BeaconReply</span> · Valledupar, Cesar, Colombia. BeaconReply no recoge información de salud.</p></div>
   </footer>
+
+  <nav class="mobile-bar" aria-label="Acciones rápidas">
+    <a class="btn btn-secondary" href="#chatInput" id="mbDemo">💬 Try the chat</a>
+    <a class="btn btn-primary" href="../#request">⚡ Start pilot</a>
+  </nav>
+
   <script src="../site-config.js" defer></script>
-  <script src="../lead-engine.js" defer></script>
   <script src="../common.js" defer></script>
-  <script src="../demo.js" defer></script>
+  <script src="../demo-live.js" defer></script>
+  <script src="/pwa.js" defer></script>
 </body>
 </html>

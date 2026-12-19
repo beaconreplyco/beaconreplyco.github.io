@@ -2,7 +2,7 @@
 <html lang="es-CO">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>BeaconReply — Asistente 24/7 por WhatsApp y web que responde y agenda por usted</title>
   <meta name="description" content="BeaconReply responde en segundos los mensajes de WhatsApp y de su página web, califica al cliente y agenda la cita o reserva, 24/7. Para hoteles boutique, firmas de abogados, talleres, inmobiliarias, estéticas, veterinarias y servicios locales en Colombia. Piloto Express de 7 días por $190.000 COP.">
   <meta name="theme-color" content="#0A0F1E">
@@ -21,6 +21,7 @@
   <meta name="apple-mobile-web-app-title" content="BeaconReply">
   <meta property="og:image" content="https://beaconreplyco.github.io/assets/logo-512.png">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="/upgrade.css">
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -32,7 +33,8 @@
         <li><a href="#how">Cómo funciona</a></li>
         <li><a href="#industries">Sectores</a></li>
         <li><a href="#pricing">Precios</a></li>
-        <li><a href="#calculator">Calculadora</a></li>
+        <li><a href="#calculator">Estimador</a></li>
+        <li><a href="#configurator">Configurar piloto</a></li>
         <li><a href="#faq">Preguntas</a></li>
         <li><a href="./demo/">Demo en vivo</a></li>
         <li><a class="lang-toggle" href="../" hreflang="en" lang="en">English (USD)</a></li>
@@ -175,6 +177,37 @@
       </div>
     </section>
 
+        <section id="timeline" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Puesta en marcha en 48 horas</span>
+          <h2>Cronograma claro: de la solicitud a operar en vivo</h2>
+          <p>Usted sabe exactamente qué pasa cada día y qué necesitamos de usted.</p>
+        </div>
+        <div class="timeline">
+          <div class="tl-step"><span class="tl-day">Día 1</span><h3>Recopilamos su información</h3><ul><li>Sus servicios y precios de referencia</li><li>Preguntas frecuentes de sus clientes</li><li>Horarios, zona y reglas para casos urgentes</li></ul></div>
+          <div class="tl-step"><span class="tl-day">Día 2</span><h3>Configuramos y probamos con usted</h3><ul><li>Redactamos las respuestas con el tono de su negocio</li><li>Hacemos pruebas reales: una consulta normal y una urgente</li><li>Usted aprueba los mensajes antes de activar</li></ul></div>
+          <div class="tl-step"><span class="tl-day">Días 3–7</span><h3>Operando en vivo</h3><ul><li>El asistente responde 24/7 por WhatsApp y web</li><li>Usted recibe los clientes calificados y las citas</li><li>Reporte de leads al cierre del piloto para decidir si continúa</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Condiciones y privacidad transparentes</span>
+          <h2>Sus clientes, su número y sus reglas siguen siendo suyos</h2>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-item"><div class="ico" aria-hidden="true">🔐</div><h3>Su número y sus clientes son suyos</h3><p>Conserva su número de WhatsApp y la relación con sus clientes. No vendemos ni compartimos sus datos ni los de sus clientes.</p></div>
+          <div class="trust-item"><div class="ico" aria-hidden="true">🧾</div><h3>Sin permanencia</h3><p>El piloto es un pago único de 7 días. Los planes mensuales son mes a mes y puede cancelar cuando quiera, con 7 días de aviso antes del siguiente cobro.</p></div>
+          <div class="trust-item"><div class="ico" aria-hidden="true">✅</div><h3>Respuestas con reglas aprobadas por usted</h3><p>Nada sale en nombre de su negocio sin que usted revise y apruebe los mensajes, precios y reglas.</p></div>
+          <div class="trust-item"><div class="ico" aria-hidden="true">🏦</div><h3>Pago claro en pesos</h3><p>Bre-B a la llave <b>@ARQGERMANMARROQUIN</b> ($0 comisión), con factura o comprobante formal de cada pago.</p></div>
+        </div>
+        <div class="operator"><img src="/assets/logo-192.png" alt="" width="52" height="52"><div><b>Operado por BeaconReply (German Marroquin Daza · Valledupar, Colombia)</b><br>Equipo bilingüe EN/ES. Escríbanos directamente a <a href="mailto:beaconreply.co@gmail.com" style="color:#8fd3ff" data-contact-email>beaconreply.co@gmail.com</a> y le respondemos en máximo un día hábil.</div></div>
+      </div>
+    </section>
+
     <section id="pricing" class="section-alt">
       <div class="container">
         <div class="section-head">
@@ -259,7 +292,7 @@
     <section id="calculator">
       <div class="container">
         <div class="section-head">
-          <span class="kicker">Calculadora de clientes perdidos</span>
+          <span class="kicker">Estimador interactivo según tus datos</span>
           <h2>¿Cuánto le pueden estar costando los mensajes sin respuesta?</h2>
           <p>Mueva los controles según su negocio. Al elegir un sector se cargan valores iniciales editables: son estimaciones para explorar, no estadísticas del sector ni una promesa.</p>
         </div>
@@ -318,12 +351,35 @@
           </div>
         </div>
         <noscript><p class="note">La calculadora se actualiza cuando JavaScript está disponible.</p></noscript>
+      <div class="weekly-est" id="weeklyEstimator">
+          <span class="est-label">📊 Estimador interactivo según tus datos</span>
+          <h3>Si recupera solo una parte de los mensajes que se pierden cada semana…</h3>
+          <p class="muted-sm">Escriba o mueva sus propios números. El resultado es una estimación aritmética hecha con sus datos, no una estadística ni una promesa de resultados.</p>
+          <div class="we-grid">
+            <div class="we-inputs">
+              <div class="field"><label for="weMissed">Llamadas o mensajes sin respuesta por semana</label><div class="we-num"><input type="number" id="weMissed" min="0" max="1000" step="1" value="10" inputmode="numeric"><input type="range" id="weMissedR" min="0" max="100" step="1" value="10" aria-label="Llamadas o mensajes sin respuesta por semana"></div></div>
+              <div class="field"><label for="weTicket">Valor promedio de una cita, reserva o cliente (COP)</label><div class="we-num"><input type="number" id="weTicket" min="0" max="100000000" step="10000" value="250000" inputmode="numeric"><input type="range" id="weTicketR" min="0" max="3000000" step="10000" value="250000" aria-label="Valor promedio por cliente"></div></div>
+              <div class="field"><label for="weClose">De cada 100 consultas atendidas a tiempo, ¿cuántas se vuelven clientes? <output id="weCloseOut" for="weClose">30%</output></label><input type="range" id="weClose" min="5" max="100" step="5" value="30"></div>
+              <div class="field"><label for="weRecover">Parte de las consultas perdidas que se podría recuperar <output id="weRecoverOut" for="weRecover">40%</output></label><input type="range" id="weRecover" min="0" max="100" step="5" value="40"></div>
+            </div>
+            <div class="we-results">
+              <div class="result"><span>Consultas sin respuesta al mes (× 4,33 semanas)</span><strong id="weMonthly">—</strong></div>
+              <div class="result"><span>Clientes potenciales perdidos / mes</span><strong id="weLost">—</strong></div>
+              <div class="result"><span>Valor estimado en riesgo / mes</span><strong id="weRisk">—</strong></div>
+              <div class="result highlight"><span>Valor estimado si recupera esa parte / mes</span><strong id="weBack">—</strong></div>
+              <p class="note we-formula">Fórmula: perdidas/mes = por semana × 4,33 · clientes perdidos = perdidas/mes × % cierre · en riesgo = clientes perdidos × valor promedio · recuperado = en riesgo × % recuperable. Todo depende de los valores que usted ingresa.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="faq" class="section-alt">
       <div class="container faq narrow">
         <div class="section-head"><span class="kicker">Preguntas frecuentes</span><h2>Lo que más nos preguntan</h2></div>
+        <details><summary>¿Qué pasa si el cliente pregunta algo fuera de guion?</summary><p>El asistente responde solo con la información y las reglas que usted aprobó. Si la pregunta sale de ahí, lo dice con honestidad, toma los datos básicos y pasa la conversación a una persona de su equipo en lugar de inventar una respuesta.</p></details>
+        <details><summary>¿Cómo pago en Colombia?</summary><p>En pesos colombianos, por Bre-B a la llave @ARQGERMANMARROQUIN ($0 comisión), desde la app de su banco. Le entregamos factura o comprobante formal. El Piloto Express cuesta $190.000 COP (pago único).</p></details>
+        <details><summary>¿Cuánto tarda en quedar activo?</summary><p>Entre 24 y 48 horas después del pago y de recibir sus servicios, precios, preguntas frecuentes y horarios, una vez usted apruebe las respuestas.</p></details>
         <details><summary>¿Necesito cambiar mi número de WhatsApp o mi página web?</summary><p>No. BeaconReply se suma al WhatsApp de su negocio y a la página web que ya tiene, y los avisos le llegan por correo o WhatsApp.</p></details>
         <details><summary>¿Para qué negocios es BeaconReply?</summary><p>Para negocios de servicios en Colombia cuyos clientes escriben por WhatsApp o por la web para reservar o pedir una cita: hoteles boutique, firmas de abogados, talleres automotrices, inmobiliarias, clínicas estéticas, spas, salones, veterinarias, aire acondicionado, servicios técnicos y remodelación.</p></details>
         <details><summary>¿Qué pasa con una solicitud urgente?</summary><p>Usted define las reglas. Las solicitudes urgentes se marcan y se envían a la persona encargada; las demás reciben los próximos horarios disponibles.</p></details>
@@ -333,6 +389,35 @@
         <details><summary>¿Pueden salir mensajes sin mi aprobación?</summary><p>Durante la configuración acordamos los mensajes y las reglas. Puede dejar respuestas totalmente automáticas o revisar borradores primero. Si el cliente lo pide, una persona de su equipo puede tomar la conversación.</p></details>
         <details><summary>¿Manejan información de salud?</summary><p>No. Para veterinarias, clínicas estéticas y negocios similares, BeaconReply solo maneja datos de agenda como nombre, contacto, servicio solicitado y horario preferido. Por favor no envíe información clínica o de salud.</p></details>
         <details><summary>¿Cómo protegen los datos personales?</summary><p>Pedimos solo los datos necesarios para atender y agendar, y tratamos los datos personales conforme a la Ley 1581 de 2012 y sus normas reglamentarias.</p></details>
+      </div>
+    </section>
+
+        <section id="configurator" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Configurador del piloto</span>
+          <h2>Arme su solicitud en 1 minuto</h2>
+          <p>Elija su sector, su volumen de consultas y el plan. Verá un resumen transparente al instante y podrá enviarlo por correo o copiarlo en un toque. No se envía nada hasta que usted lo mande.</p>
+        </div>
+        <div class="cfg">
+          <div class="cfg-card">
+            <div class="cfg-step"><p id="cfgIndLabel">1. ¿Cuál es su sector?</p><div class="choice-row" id="cfgIndustries" role="group" aria-labelledby="cfgIndLabel"><button type="button" class="choice" data-industry="Hotel boutique / turismo" aria-pressed="true">Hotel boutique / turismo</button><button type="button" class="choice" data-industry="Firma de abogados" aria-pressed="false">Firma de abogados</button><button type="button" class="choice" data-industry="Taller automotriz" aria-pressed="false">Taller automotriz</button><button type="button" class="choice" data-industry="Inmobiliaria" aria-pressed="false">Inmobiliaria</button><button type="button" class="choice" data-industry="Clínica estética / spa / salón" aria-pressed="false">Clínica estética / spa / salón</button><button type="button" class="choice" data-industry="Veterinaria" aria-pressed="false">Veterinaria</button><button type="button" class="choice" data-industry="Aire acondicionado / servicios técnicos" aria-pressed="false">Aire acondicionado / servicios técnicos</button><button type="button" class="choice" data-industry="Otro" aria-pressed="false">Otro</button></div></div>
+            <div class="cfg-step"><p id="cfgVolLabel">2. ¿Cuántas consultas recibe al mes (aprox.)?</p><div class="choice-row" id="cfgVolumes" role="group" aria-labelledby="cfgVolLabel"><button type="button" class="choice" data-volume="Menos de 30" aria-pressed="false">Menos de 30</button><button type="button" class="choice" data-volume="30–100" aria-pressed="true">30–100</button><button type="button" class="choice" data-volume="100–300" aria-pressed="false">100–300</button><button type="button" class="choice" data-volume="Más de 300" aria-pressed="false">Más de 300</button></div></div>
+            <div class="cfg-step"><p id="cfgPlanLabel">3. ¿Qué plan le interesa?</p><div class="choice-row" id="cfgPlans" role="group" aria-labelledby="cfgPlanLabel"><button type="button" class="choice" data-plan-key="pilot" data-plan-label="Piloto Express 7 días — $190.000 COP (pago único)" aria-pressed="true">Piloto Express 7 días — $190.000 COP (pago único)</button><button type="button" class="choice" data-plan-key="base" data-plan-label="Plan Base — $350.000 COP/mes" aria-pressed="false">Plan Base — $350.000 COP/mes</button><button type="button" class="choice" data-plan-key="growth" data-plan-label="Plan Growth — $600.000 COP/mes" aria-pressed="false">Plan Growth — $600.000 COP/mes</button></div></div>
+            <div class="cfg-step"><p>4. Sus datos (opcionales, solo van en el resumen)</p><div class="cfg-two"><div class="field"><label for="cfgBiz">Nombre del negocio</label><input type="text" id="cfgBiz" maxlength="80" autocomplete="organization"></div><div class="field"><label for="cfgCityL">Ciudad</label><input type="text" id="cfgCityL" maxlength="60" placeholder="Valledupar"></div><div class="field"><label for="cfgPerson">Su nombre</label><input type="text" id="cfgPerson" maxlength="60" autocomplete="name"></div><div class="field"><label for="cfgChannel">Canal principal</label><select id="cfgChannel"><option>WhatsApp</option><option>Página web</option><option>WhatsApp y página web</option><option>Instagram</option></select></div></div></div>
+          </div>
+          <div class="cfg-summary">
+            <h3>Resumen de su solicitud</h3>
+            <pre id="cfgSummaryText" aria-live="polite"></pre>
+            <div class="cfg-actions">
+              <a class="btn btn-primary" id="cfgEmail" href="mailto:beaconreply.co@gmail.com">✉️ Enviar por correo</a>
+              <button type="button" class="btn btn-secondary" id="cfgCopy">📋 Copiar resumen en 1 toque</button>
+              <a class="btn btn-secondary" href="./demo/" id="cfgDemo">▶ Probar la demo con mi sector</a>
+              <p class="copy-status" id="cfgStatus" role="status" aria-live="polite"></p>
+            </div>
+            <p class="note">Pago: Bre-B a la llave <b>@ARQGERMANMARROQUIN</b> ($0 comisión), con factura o comprobante formal. Sin cláusulas de permanencia.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -449,12 +534,19 @@
       </div>
     </div>
     <div class="container">
-      <p class="footer-note">© <span id="year">2026</span> <span data-brand>BeaconReply</span> · Valledupar, Cesar, Colombia. Los valores de la calculadora son estimaciones. Los negocios de la demo son ficticios. Respetamos las solicitudes de baja y la Ley 1581 de 2012. BeaconReply no recoge información de salud.</p>
+      <p class="footer-note">© <span id="year">2026</span> <span data-brand>BeaconReply</span> · Valledupar, Cesar, Colombia. Los valores de la calculadora son estimaciones. En la demo usted configura su propio negocio; es una simulación local. Respetamos las solicitudes de baja y la Ley 1581 de 2012. BeaconReply no recoge información de salud.</p>
     </div>
   </footer>
   <script src="./site-config.js" defer></script>
   <script src="./lead-engine.js" defer></script>
   <script src="./common.js" defer></script>
   <script src="./app.js" defer></script>
+  <script src="/upgrade.js" defer></script>
+  <script src="/pwa.js" defer></script>
+
+  <nav class="mobile-bar" aria-label="Acciones rápidas">
+    <a class="btn btn-secondary" href="./demo/">▶ Probar demo</a>
+    <a class="btn btn-primary" href="#configurator">⚡ Activar piloto</a>
+  </nav>
 </body>
 </html>

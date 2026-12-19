@@ -2,9 +2,9 @@
 <html lang="es-CO">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Demo en vivo BeaconReply — De mensaje de WhatsApp a cita agendada en segundos</title>
-  <meta name="description" content="Demo interactiva de BeaconReply para Colombia: elija su sector y vea cómo un mensaje de WhatsApp o de la web recibe respuesta en segundos, se califica y termina en una cita o reserva, con aviso al dueño.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Demo en vivo BeaconReply — Pruebe el asistente con su propio negocio</title>
+  <meta name="description" content="Demo interactiva de BeaconReply: ponga el nombre de su negocio, su ciudad y su sector, escriba como lo haría un cliente y vea cómo el asistente responde, califica y arma la ficha del cliente.">
   <meta name="theme-color" content="#0A0F1E">
   <meta name="robots" content="noindex, nofollow">
   <link rel="manifest" href="/es/manifest.webmanifest">
@@ -17,18 +17,19 @@
   <meta name="apple-mobile-web-app-title" content="BeaconReply">
   <meta property="og:image" content="https://beaconreplyco.github.io/assets/logo-512.png">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="/upgrade.css">
 </head>
-<body>
+<body class="demo-page" data-lang="es">
   <a class="skip" href="#main">Saltar al contenido</a>
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="../"><span class="brand-mark"><img src="/assets/logo-192.png" alt="BeaconReply" width="36" height="36" style="border-radius:9px;display:block;"></span><span data-brand>BeaconReply</span></a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menú</button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="../#how">Cómo funciona</a></li>
-        <li><a href="../#industries">Sectores</a></li>
+        <li><a href="../">Inicio</a></li>
         <li><a href="../#pricing">Precios</a></li>
-        <li><a href="../#calculator">Calculadora</a></li>
+        <li><a href="../#calculator">Estimador</a></li>
+        <li><a href="../#faq">Preguntas</a></li>
         <li><a class="lang-toggle" href="../../demo/" hreflang="en" lang="en">English (USD)</a></li>
         <li><a class="btn btn-primary btn-sm" href="../#request">Piloto $190.000 COP</a></li>
       </ul>
@@ -36,61 +37,92 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="demo-hero">
+    <section class="demo-hero demo-hero-compact">
       <div class="container">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Demo interactiva · negocios de ejemplo ficticios · Colombia</p>
-        <h1>Vea cómo un mensaje de WhatsApp se convierte en una cita agendada</h1>
-        <p>Elija su sector y presione reproducir. A la izquierda verá el chat del cliente y a la derecha los avisos que recibe el dueño: mensaje entrante fuera de horario → respuesta automática en segundos → calificación con IA 24/7 → cita o reserva confirmada.</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Demo interactiva · simulación local en su navegador</p>
+        <h1>Pruebe el asistente <span class="grad">con su propio negocio</span></h1>
+        <p>Ponga el nombre de su negocio, su ciudad y su sector. Luego escriba como lo haría un cliente —precios, citas, urgencias, horarios— y vea la respuesta y la ficha del cliente que recibiría usted.</p>
       </div>
     </section>
 
-    <div class="container demo-main">
-      <div class="industry-tabs" id="industryTabs" role="tablist" aria-label="Elija un sector"></div>
-
-      <div class="demo-shell">
-        <aside class="panel" aria-label="Controles de la demo">
-          <h2 style="font-size:1.05rem;margin-bottom:4px" id="industryTitle">Hotel Boutique</h2>
-          <div class="biz-card"><b id="bizName">—</b><small id="bizMeta">—</small></div>
-          <p class="field-label" id="scenarioLabel">Escenario</p>
-          <div class="scenario-list" id="scenarioList" role="group" aria-labelledby="scenarioLabel"></div>
-          <div class="controls">
-            <button type="button" class="btn btn-primary btn-sm" id="playBtn">▶ Reproducir simulación</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="resetBtn">↺ Reiniciar</button>
+    <div class="container live-wrap">
+      <section class="setup-card" aria-labelledby="setupTitle">
+        <div class="setup-head">
+          <div>
+            <h2 id="setupTitle">1. Configure su negocio</h2>
+            <p class="muted-sm">Los cambios se aplican al instante en el chat. Todo queda solo en su navegador.</p>
           </div>
-          <label class="speed"><input type="checkbox" id="fastMode"> Reproducción rápida</label>
-          <div class="progress" aria-label="Progreso de la simulación">
-            <div class="p-step" data-stage="1"><span class="n">1</span> Mensaje entrante</div>
-            <div class="p-step" data-stage="2"><span class="n">2</span> Respuesta automática (&lt;10 s)</div>
-            <div class="p-step" data-stage="3"><span class="n">3</span> Calificación con IA</div>
-            <div class="p-step" data-stage="4"><span class="n">4</span> Cita confirmada y aviso al dueño</div>
-          </div>
-          <p class="demo-status" id="simStatus" role="status" aria-live="polite">Listo. Presione “Reproducir simulación”.</p>
-        </aside>
-
-        <div>
-          <div class="sim-grid">
-            <section class="sim-col" aria-label="Chat del cliente">
-              <h2>💬 Chat del cliente <span class="clock" id="callerClock">—</span></h2>
-              <div class="chat" id="chat">
-                <div class="chat-head"><span class="av" id="bizInitial">H</span><div><b id="chatBiz">—</b><small id="chatChannel">WhatsApp · asistente automático</small></div></div>
-                <div class="owner-empty" id="chatEmpty" style="color:#7b879c">Presione reproducir para simular un mensaje entrante.</div>
-              </div>
-            </section>
-            <section class="sim-col" aria-label="Avisos al dueño">
-              <h2>🔔 Avisos al dueño <span class="clock" id="ownerName">—</span></h2>
-              <div class="owner-phone" id="ownerFeed">
-                <div class="owner-head"><span>BeaconReply</span><span id="ownerClock">—</span></div>
-                <div class="owner-empty" id="ownerEmpty">Aquí aparecerán los avisos al dueño.</div>
-              </div>
-            </section>
-          </div>
-
-          <details class="crm crm-details" style="margin-top:18px">
-            <summary>Ver el registro creado para este cliente (JSON)</summary>
-            <pre id="crmJson">// Reproduzca la simulación para generar el registro.</pre>
-          </details>
+          <button type="button" class="btn btn-secondary btn-sm setup-toggle" id="setupToggle" aria-expanded="true" aria-controls="setupBody">Ocultar</button>
         </div>
+        <div class="preset-row" role="group" aria-label="Ejemplos rápidos">
+          <span class="preset-label">Ejemplos rápidos:</span>
+          <div class="preset-chips" id="presetChips"></div>
+        </div>
+        <div class="setup-body" id="setupBody">
+          <div class="setup-grid">
+            <div class="field"><label for="cfgName">Nombre del negocio</label><input type="text" id="cfgName" maxlength="60" autocomplete="organization" placeholder="Ej.: Hotel Casa del Parque"></div>
+            <div class="field"><label for="cfgCity">Ciudad</label><input type="text" id="cfgCity" maxlength="50" placeholder="Ej.: Valledupar"></div>
+            <div class="field"><label for="cfgIndustry">Sector</label><select id="cfgIndustry"></select></div>
+            <div class="field"><label for="cfgHours">Horario de atención</label><input type="text" id="cfgHours" maxlength="90" placeholder="Ej.: Lun–Sáb 8:00 a. m. – 6:00 p. m."></div>
+            <div class="field full"><label for="cfgServices">Servicios y precios de referencia <span class="opt">(opcional)</span></label><textarea id="cfgServices" rows="2" maxlength="220" placeholder="Ej.: Habitación estándar desde $180.000 COP la noche; suite con desayuno"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="live-grid">
+        <section class="chat-app" aria-label="Chat de prueba">
+          <div class="chat-app-head">
+            <span class="av" id="chatAv" aria-hidden="true">B</span>
+            <div class="chat-app-title"><b id="chatBizName">Su negocio</b><small><span class="online-dot" aria-hidden="true"></span> Asistente BeaconReply · responde al instante</small></div>
+            <button type="button" class="icon-btn" id="resetChatTop" aria-label="Reiniciar chat" title="Reiniciar chat">↺</button>
+          </div>
+          <div class="chat-app-body" id="chatBody" role="log" aria-live="polite" aria-label="Conversación"></div>
+          <div class="suggest-row" id="suggestRow" aria-label="Mensajes de ejemplo"></div>
+          <form class="chat-input-bar" id="chatForm" autocomplete="off">
+            <label class="visually-hidden" for="chatInput">Escriba un mensaje como si fuera un cliente</label>
+            <input type="text" id="chatInput" maxlength="300" placeholder="Escriba como un cliente…" enterkeyhint="send">
+            <button type="submit" class="send-btn" id="sendBtn" aria-label="Enviar mensaje">➤</button>
+          </form>
+        </section>
+
+        <aside class="lead-panel" aria-labelledby="leadTitle">
+          <div class="lead-card" id="leadCard">
+            <div class="lead-head">
+              <h2 id="leadTitle">📋 Ficha del cliente</h2>
+              <span class="status-pill st-new" id="leadStatus">Sin conversación</span>
+            </div>
+            <p class="muted-sm">Se arma en vivo con lo que escribe el cliente. Así llegaría el resumen a usted.</p>
+            <dl class="lead-dl">
+              <div><dt>Negocio</dt><dd id="leadBiz">—</dd></div>
+              <div><dt>Nombre</dt><dd id="leadName">—</dd></div>
+              <div><dt>Necesidad</dt><dd id="leadNeed">—</dd></div>
+              <div><dt>Urgencia</dt><dd id="leadUrgency">—</dd></div>
+              <div><dt>Horario sugerido</dt><dd id="leadSlot">—</dd></div>
+              <div><dt>Canal</dt><dd>WhatsApp / web (simulado)</dd></div>
+            </dl>
+          </div>
+          <div class="lead-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="copyTranscript">📋 Copiar conversación + configuración</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="downloadTranscript">⬇ Descargar .txt</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetChat">↺ Reiniciar conversación</button>
+            <a class="btn btn-primary btn-sm" id="pilotFromDemo" href="../#request">Activar el piloto de $190.000 COP</a>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          </div>
+          <details class="try-list">
+            <summary>Ideas para probar</summary>
+            <ul>
+              <li>“¿Cuánto cuesta?” → precios con sus servicios</li>
+              <li>“¿Tienen disponibilidad mañana?” → agenda</li>
+              <li>“Es urgente” → caso marcado como urgente</li>
+              <li>“¿Dónde quedan?” / “¿Qué horario tienen?”</li>
+              <li>“Quiero hablar con una persona”</li>
+              <li>“Necesito cancelar mi cita”</li>
+            </ul>
+          </details>
+        </aside>
       </div>
+
+      <p class="note demo-note"><b>Transparencia:</b> esta demo es una simulación que funciona con reglas locales en su navegador; no usa un modelo de IA conectado, no envía nada a ningún servidor y no guarda datos fuera de este dispositivo. Los tiempos de respuesta son simulados. El asistente real se configura con sus servicios, precios y reglas aprobadas por usted. Por favor no escriba información personal sensible ni de salud.</p>
 
       <div class="panel demo-cta">
         <div>
@@ -102,21 +134,26 @@
           <a class="btn btn-secondary" href="mailto:beaconreply.co@gmail.com" data-contact-email>Escríbanos</a>
         </div>
       </div>
-      <p class="note" style="margin-top:16px">Solo es una simulación: todos los negocios y clientes son ficticios, y nada de lo que haga aquí se envía a ningún lado. Los tiempos de respuesta mostrados son simulados. Por favor no escriba información de salud.</p>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div><strong><span data-brand>BeaconReply</span> · Valledupar, Cesar, Colombia</strong><p>Demo interactiva del producto con negocios de ejemplo ficticios.</p></div>
+      <div><strong><span data-brand>BeaconReply</span> · Valledupar, Cesar, Colombia</strong><p>Operado por BeaconReply (German Marroquin Daza · Valledupar, Colombia) · equipo bilingüe EN/ES.</p></div>
       <div><h4>Producto</h4><ul><li><a href="../">Volver al sitio</a></li><li><a href="../#pricing">Precios</a></li><li><a href="../#request">Solicitar el piloto</a></li></ul></div>
       <div><h4>Contacto</h4><ul><li><a href="mailto:beaconreply.co@gmail.com" data-contact-email>beaconreply.co@gmail.com</a></li></ul></div>
     </div>
     <div class="container"><p class="footer-note">© <span id="year">2026</span> <span data-brand>BeaconReply</span> · Valledupar, Cesar, Colombia. BeaconReply no recoge información de salud.</p></div>
   </footer>
+
+  <nav class="mobile-bar" aria-label="Acciones rápidas">
+    <a class="btn btn-secondary" href="#chatInput" id="mbDemo">💬 Probar el chat</a>
+    <a class="btn btn-primary" href="../#request">⚡ Activar piloto</a>
+  </nav>
+
   <script src="../site-config.js" defer></script>
-  <script src="../lead-engine.js" defer></script>
   <script src="../common.js" defer></script>
-  <script src="../demo.js" defer></script>
+  <script src="../../demo-live.js" defer></script>
+  <script src="../../pwa.js" defer></script>
 </body>
 </html>

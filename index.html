@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>BeaconReply — Turn Missed Calls Into Booked Jobs for Every Service Business</title>
   <meta name="description" content="BeaconReply answers missed calls and web inquiries in seconds with an instant SMS reply, qualifies the lead and books the job. For roofing, HVAC, plumbing, electrical, auto repair, law firms, real estate, veterinary, medspa, cleaning and B2B services. 7-day pilot $199, live in 24 hours.">
   <meta name="theme-color" content="#0A0F1E">
@@ -20,6 +20,7 @@
   <meta name="apple-mobile-web-app-title" content="BeaconReply">
   <meta property="og:image" content="https://beaconreplyco.github.io/assets/logo-512.png">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="/upgrade.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +32,8 @@
         <li><a href="#how">How it works</a></li>
         <li><a href="#industries">Industries</a></li>
         <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#calculator">ROI calculator</a></li>
+        <li><a href="#calculator">Estimator</a></li>
+        <li><a href="#configurator">Configure pilot</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="./demo/">Live demo</a></li>
         <li><a class="lang-toggle" href="./es/" hreflang="es" lang="es">Español (CO)</a></li>
@@ -176,6 +178,37 @@
       </div>
     </section>
 
+        <section id="timeline" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">48-hour launch</span>
+          <h2>A clear timeline: from sign-up to running live</h2>
+          <p>You know exactly what happens each day and what we need from you.</p>
+        </div>
+        <div class="timeline">
+          <div class="tl-step"><span class="tl-day">Day 1</span><h3>We collect your information</h3><ul><li>Your services and reference prices</li><li>Your customers' frequently asked questions</li><li>Hours, service area and rules for urgent cases</li></ul></div>
+          <div class="tl-step"><span class="tl-day">Day 2</span><h3>We configure and test with you</h3><ul><li>We write replies in your business's tone</li><li>We run real tests: one routine inquiry and one urgent one</li><li>You approve the messages before going live</li></ul></div>
+          <div class="tl-step"><span class="tl-day">Days 3–7</span><h3>Running live</h3><ul><li>The assistant answers 24/7 across calls, SMS and web</li><li>You receive qualified leads and booked jobs</li><li>Lead report at the end of the pilot so you can decide whether to continue</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Transparent terms &amp; privacy</span>
+          <h2>Your customers, your number and your rules stay yours</h2>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-item"><div class="ico" aria-hidden="true">🔐</div><h3>Your number and customers are yours</h3><p>You keep your business number and your customer relationships. We don't sell or share your data or your customers' data.</p></div>
+          <div class="trust-item"><div class="ico" aria-hidden="true">🧾</div><h3>No long-term lock-in</h3><p>The pilot is a one-time 7-day engagement. Monthly plans are month-to-month and you can cancel anytime with 7 days' notice before the next billing date.</p></div>
+          <div class="trust-item"><div class="ico" aria-hidden="true">✅</div><h3>Replies follow rules you approve</h3><p>Nothing goes out in your business's name until you review and approve the messages, prices and rules.</p></div>
+          <div class="trust-item"><div class="ico" aria-hidden="true">🏦</div><h3>Clear USD billing</h3><p>US ACH or wire against a simple USD invoice, with a formal receipt for every payment.</p></div>
+        </div>
+        <div class="operator"><img src="/assets/logo-192.png" alt="" width="52" height="52"><div><b>Operated by BeaconReply (German Marroquin Daza · Valledupar, Colombia)</b><br>Bilingual EN/ES team. Email us directly at <a href="mailto:beaconreply.co@gmail.com" style="color:#8fd3ff" data-contact-email>beaconreply.co@gmail.com</a> and we'll reply within one business day.</div></div>
+      </div>
+    </section>
+
     <section id="pricing" class="section-alt">
       <div class="container">
         <div class="section-head">
@@ -275,7 +308,7 @@
     <section id="calculator">
       <div class="container">
         <div class="section-head">
-          <span class="kicker">Missed-lead ROI calculator</span>
+          <span class="kicker">Interactive estimate based on your inputs</span>
           <h2>How much revenue could missed calls be costing you?</h2>
           <p>Move the sliders to match your business. Choosing an industry loads editable starting assumptions — these are estimates to explore, not industry statistics or a promise.</p>
         </div>
@@ -339,12 +372,35 @@
           </div>
         </div>
         <noscript><p class="note">The calculator updates when JavaScript is available.</p></noscript>
+      <div class="weekly-est" id="weeklyEstimator">
+          <span class="est-label">📊 Interactive estimate based on your inputs</span>
+          <h3>If you recovered just a fraction of the calls and messages you miss each week…</h3>
+          <p class="muted-sm">Type or slide your own numbers. The result is plain arithmetic on your inputs — not an industry statistic or a promise of results.</p>
+          <div class="we-grid">
+            <div class="we-inputs">
+              <div class="field"><label for="weMissed">Missed calls or messages per week</label><div class="we-num"><input type="number" id="weMissed" min="0" max="1000" step="1" value="10" inputmode="numeric"><input type="range" id="weMissedR" min="0" max="100" step="1" value="10" aria-label="Missed calls or messages per week"></div></div>
+              <div class="field"><label for="weTicket">Average value of a booked job or client (USD)</label><div class="we-num"><input type="number" id="weTicket" min="0" max="1000000" step="25" value="450" inputmode="numeric"><input type="range" id="weTicketR" min="0" max="5000" step="25" value="450" aria-label="Average value per client"></div></div>
+              <div class="field"><label for="weClose">Out of 100 inquiries answered on time, how many become customers? <output id="weCloseOut" for="weClose">30%</output></label><input type="range" id="weClose" min="5" max="100" step="5" value="30"></div>
+              <div class="field"><label for="weRecover">Share of missed inquiries that could be recovered <output id="weRecoverOut" for="weRecover">40%</output></label><input type="range" id="weRecover" min="0" max="100" step="5" value="40"></div>
+            </div>
+            <div class="we-results">
+              <div class="result"><span>Missed inquiries per month (× 4.33 weeks)</span><strong id="weMonthly">—</strong></div>
+              <div class="result"><span>Potential customers lost / month</span><strong id="weLost">—</strong></div>
+              <div class="result"><span>Estimated value at risk / month</span><strong id="weRisk">—</strong></div>
+              <div class="result highlight"><span>Estimated value if you recover that share / month</span><strong id="weBack">—</strong></div>
+              <p class="note we-formula">Formula: missed/month = per week × 4.33 · lost customers = missed/month × close % · at risk = lost customers × average value · recovered = at risk × recoverable %. Everything depends on the values you enter.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="faq" class="section-alt">
       <div class="container faq narrow">
         <div class="section-head"><span class="kicker">FAQ</span><h2>Frequently asked questions</h2></div>
+        <details><summary>What if a customer asks something off-script?</summary><p>The assistant only answers with the information and rules you approved. If a question falls outside that, it says so honestly, collects the basic details and hands the conversation to a person on your team instead of making up an answer.</p></details>
+        <details><summary>How do I pay from the US, UK or Australia?</summary><p>In USD by US domestic ACH or wire against a simple invoice, with a receipt for every payment. The 7-Day Express Pilot is $199 one-time.</p></details>
+        <details><summary>How long until it's live?</summary><p>24–48 hours after payment and after we receive your services, prices, FAQs and hours, once you approve the replies.</p></details>
         <details><summary>Do I need a new phone number or new software?</summary><p>No. BeaconReply works alongside your existing business number, website and calendar, including Google Calendar, Calendly, Jobber, Housecall Pro, or plain email and SMS alerts.</p></details>
         <details><summary>Which businesses is BeaconReply for?</summary><p>Any service or B2B business that receives calls, forms or messages to book work: roofing, HVAC, plumbing, electrical, auto repair, law firms, real estate and property management, veterinary, medspa and aesthetics, cleaning, restoration, pest control, agencies and other B2B services.</p></details>
         <details><summary>What happens with a real emergency?</summary><p>You set the rules. Triggers such as a burst pipe, no heat, storm damage or water intrusion are flagged as urgent and routed to your on-call contact. Routine requests are offered the next available slot.</p></details>
@@ -353,6 +409,35 @@
         <details><summary>Is there a contract?</summary><p>No. The pilot is a one-time 7-day engagement, and monthly plans can be cancelled with 7 days' notice before the next billing date.</p></details>
         <details><summary>Can messages go out without my approval?</summary><p>During setup we agree on templates and rules. You can run fully automatic replies or review drafts first. Every message includes an opt-out, and a person can take over any conversation.</p></details>
         <details><summary>Do you handle health or medical information?</summary><p>No. For veterinary, medspa, aesthetics and similar businesses, BeaconReply only handles booking details such as name, contact, requested service and preferred time. Please don't send health, clinical or medical information.</p></details>
+      </div>
+    </section>
+
+        <section id="configurator" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Pilot configurator</span>
+          <h2>Build your request in 1 minute</h2>
+          <p>Pick your industry, monthly lead volume and plan. You'll see a transparent summary instantly and can send it by email or copy it in one tap. Nothing is sent until you send it.</p>
+        </div>
+        <div class="cfg">
+          <div class="cfg-card">
+            <div class="cfg-step"><p id="cfgIndLabel">1. What's your industry?</p><div class="choice-row" id="cfgIndustries" role="group" aria-labelledby="cfgIndLabel"><button type="button" class="choice" data-industry="Plumbing" aria-pressed="true">Plumbing</button><button type="button" class="choice" data-industry="HVAC" aria-pressed="false">HVAC</button><button type="button" class="choice" data-industry="Roofing" aria-pressed="false">Roofing</button><button type="button" class="choice" data-industry="Electrical" aria-pressed="false">Electrical</button><button type="button" class="choice" data-industry="Auto Repair" aria-pressed="false">Auto Repair</button><button type="button" class="choice" data-industry="Law Firm" aria-pressed="false">Law Firm</button><button type="button" class="choice" data-industry="Real Estate / Property Management" aria-pressed="false">Real Estate / Property Management</button><button type="button" class="choice" data-industry="Other" aria-pressed="false">Other</button></div></div>
+            <div class="cfg-step"><p id="cfgVolLabel">2. About how many inquiries do you get per month?</p><div class="choice-row" id="cfgVolumes" role="group" aria-labelledby="cfgVolLabel"><button type="button" class="choice" data-volume="Under 30" aria-pressed="false">Under 30</button><button type="button" class="choice" data-volume="30–100" aria-pressed="true">30–100</button><button type="button" class="choice" data-volume="100–300" aria-pressed="false">100–300</button><button type="button" class="choice" data-volume="Over 300" aria-pressed="false">Over 300</button></div></div>
+            <div class="cfg-step"><p id="cfgPlanLabel">3. Which plan are you interested in?</p><div class="choice-row" id="cfgPlans" role="group" aria-labelledby="cfgPlanLabel"><button type="button" class="choice" data-plan-key="pilot" data-plan-label="7-Day Express Pilot — $199 one-time" aria-pressed="true">7-Day Express Pilot — $199 one-time</button><button type="button" class="choice" data-plan-key="base" data-plan-label="Starter — $350/mo" aria-pressed="false">Starter — $350/mo</button><button type="button" class="choice" data-plan-key="growth" data-plan-label="Growth — $600/mo" aria-pressed="false">Growth — $600/mo</button><button type="button" class="choice" data-plan-key="pro" data-plan-label="Pro — $1,000/mo" aria-pressed="false">Pro — $1,000/mo</button></div></div>
+            <div class="cfg-step"><p>4. Your details (optional, only included in the summary)</p><div class="cfg-two"><div class="field"><label for="cfgBiz">Business name</label><input type="text" id="cfgBiz" maxlength="80" autocomplete="organization"></div><div class="field"><label for="cfgCityL">City</label><input type="text" id="cfgCityL" maxlength="60" placeholder="Austin, TX"></div><div class="field"><label for="cfgPerson">Your name</label><input type="text" id="cfgPerson" maxlength="60" autocomplete="name"></div><div class="field"><label for="cfgChannel">Main channel</label><select id="cfgChannel"><option>Phone calls</option><option>Website</option><option>SMS</option><option>Phone calls and website</option></select></div></div></div>
+          </div>
+          <div class="cfg-summary">
+            <h3>Your request summary</h3>
+            <pre id="cfgSummaryText" aria-live="polite"></pre>
+            <div class="cfg-actions">
+              <a class="btn btn-primary" id="cfgEmail" href="mailto:beaconreply.co@gmail.com">✉️ Send by email</a>
+              <button type="button" class="btn btn-secondary" id="cfgCopy">📋 Copy summary in 1 tap</button>
+              <a class="btn btn-secondary" href="./demo/" id="cfgDemo">▶ Try the demo for my industry</a>
+              <p class="copy-status" id="cfgStatus" role="status" aria-live="polite"></p>
+            </div>
+            <p class="note">Billing: USD by US ACH or wire against an invoice, with a receipt for every payment. No long-term lock-in.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -463,7 +548,7 @@
       </div>
       <div>
         <h4>Product</h4>
-        <ul><li><a href="#how">How it works</a></li><li><a href="#industries">Industries</a></li><li><a href="#pricing">Pricing</a></li><li><a href="./demo/">Interactive demo</a></li><li><a href="./demo.html">Demo (direct link)</a></li></ul>
+        <ul><li><a href="#how">How it works</a></li><li><a href="#industries">Industries</a></li><li><a href="#pricing">Pricing</a></li><li><a href="./demo/">Interactive demo</a></li></ul>
       </div>
       <div>
         <h4>Contact</h4>
@@ -471,12 +556,19 @@
       </div>
     </div>
     <div class="container">
-      <p class="footer-note">© <span id="year">2026</span> <span data-brand>BeaconReply</span>. Calculator figures are estimates. Demo businesses are fictional. Opt-out requests are honored. BeaconReply does not collect health or medical information.</p>
+      <p class="footer-note">© <span id="year">2026</span> <span data-brand>BeaconReply</span>. Calculator figures are estimates. The demo is a local simulation you set up with your own business. Opt-out requests are honored. BeaconReply does not collect health or medical information.</p>
     </div>
   </footer>
   <script src="./site-config.js" defer></script>
   <script src="./lead-engine.js" defer></script>
   <script src="./common.js" defer></script>
   <script src="./app.js" defer></script>
+  <script src="/upgrade.js" defer></script>
+  <script src="/pwa.js" defer></script>
+
+  <nav class="mobile-bar" aria-label="Quick actions">
+    <a class="btn btn-secondary" href="./demo/">▶ Try demo</a>
+    <a class="btn btn-primary" href="#configurator">⚡ Start pilot</a>
+  </nav>
 </body>
 </html>
