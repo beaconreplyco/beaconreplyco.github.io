@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://beaconreplyco.github.io/sitemap.xml
