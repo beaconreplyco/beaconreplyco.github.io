@@ -13,7 +13,8 @@
     realestate: { leads: 60,  missedPct: 30, jobValue: 2500000, closeRate: 15, recovery: 40 },
     estetica:   { leads: 100, missedPct: 25, jobValue: 250000,  closeRate: 45, recovery: 40 },
     vet:        { leads: 120, missedPct: 25, jobValue: 120000,  closeRate: 50, recovery: 40 },
-    tecnico:    { leads: 60,  missedPct: 35, jobValue: 350000,  closeRate: 35, recovery: 40 }
+    tecnico:    { leads: 60,  missedPct: 35, jobValue: 350000,  closeRate: 35, recovery: 40 },
+    restaurant: { leads: 120, missedPct: 25, jobValue: 75000,   closeRate: 60, recovery: 40 }
   };
 
   function num(v) { var n = Number(v); return Number.isFinite(n) ? n : 0; }

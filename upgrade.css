@@ -153,3 +153,38 @@ html{scroll-padding-top:84px}
 section[id],[id="request"],#chatInput{scroll-margin-top:84px}
 @media (max-width:760px){html{scroll-padding-bottom:84px}}
 .nav-links a[href="#configurator"]{white-space:nowrap}
+
+/* Restaurant: menu, order intake & simple receipt */
+.order-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px;min-width:0}
+.order-panel[hidden]{display:none}
+.order-head h2{font-size:1.05rem;margin:0 0 4px}
+.menu-edit{display:grid;gap:6px;margin:10px 0 12px}
+.menu-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 92px;gap:6px;align-items:center}
+.menu-row-head{font-size:.76rem;font-weight:800;color:#5a6782;text-transform:uppercase;letter-spacing:.03em}
+.menu-row input{width:100%;min-width:0;font:inherit;font-size:.9rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}
+.qty-ctl{display:inline-flex;align-items:center;justify-content:space-between;gap:4px;border:1px solid var(--line);border-radius:8px;padding:2px 4px}
+.qty-ctl button{width:26px;height:26px;border:0;border-radius:6px;background:#eef1f6;font-weight:800;cursor:pointer;color:#24304a}
+.qty-ctl output{min-width:18px;text-align:center;font-weight:700}
+.order-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.order-fields .full{grid-column:1/-1}
+.order-fields .field{min-width:0}
+.order-fields input,.order-fields select{width:100%;min-width:0}
+.receipt{border:1px dashed #9fb0d0;border-radius:12px;background:#fbfcff;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;color:#1d2740;overflow-wrap:anywhere}
+.rc-title{font-weight:800;margin-bottom:4px}
+.rc-meta,.rc-biz,.rc-cust{font-size:.82rem;color:#3b4763}
+.rc-table{width:100%;border-collapse:collapse;margin:8px 0;border-top:1px dashed #c5d0e6}
+.rc-table td{padding:4px 0;vertical-align:top}
+.rc-table td:last-child{text-align:right;white-space:nowrap;padding-left:8px}
+.rc-total td{border-top:1px dashed #c5d0e6;font-weight:800;font-size:.95rem}
+.rc-empty td{color:#7a869e}
+.rc-pay{font-weight:700}
+.rc-note{margin:8px 0 0;font-size:.74rem;color:#5a6782;font-family:inherit}
+.receipt-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.receipt-actions .copy-status{flex-basis:100%;margin:0}
+@media (max-width:420px){.menu-row{grid-template-columns:minmax(0,1fr) 92px 86px}.order-fields{grid-template-columns:1fr}}
+@media print{
+  body.print-receipt *{visibility:hidden}
+  body.print-receipt #receiptPrint,body.print-receipt #receiptPrint *{visibility:visible}
+  body.print-receipt #receiptPrint{position:absolute;left:0;top:0;width:100%;padding:24px;background:#fff}
+  body.print-receipt .mobile-bar{display:none}
+}

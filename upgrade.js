@@ -35,8 +35,8 @@
   }
 
   var DEMO_MAP = es
-    ? { "Hotel boutique / turismo": "hotel", "Firma de abogados": "law", "Taller automotriz": "auto", "Inmobiliaria": "realestate", "Clínica estética / spa / salón": "estetica", "Veterinaria": "vet", "Aire acondicionado / servicios técnicos": "tecnico" }
-    : { "Plumbing": "plumbing", "HVAC": "hvac", "Roofing": "roofing", "Electrical": "electrical", "Auto Repair": "auto", "Law Firm": "law", "Real Estate / Property Management": "realestate" };
+    ? { "Hotel boutique / turismo": "hotel", "Firma de abogados": "law", "Taller automotriz": "auto", "Inmobiliaria": "realestate", "Clínica estética / spa / salón": "estetica", "Veterinaria": "vet", "Aire acondicionado / servicios técnicos": "tecnico", "Restaurantes y cafés": "restaurant" }
+    : { "Plumbing": "plumbing", "HVAC": "hvac", "Roofing": "roofing", "Electrical": "electrical", "Auto Repair": "auto", "Law Firm": "law", "Real Estate / Property Management": "realestate", "Restaurants & Hospitality": "restaurant" };
 
   var PAY = es
     ? "Pago: Bre-B a la llave @ARQGERMANMARROQUIN ($0 comisión), con factura o comprobante formal. Sin cláusulas de permanencia."

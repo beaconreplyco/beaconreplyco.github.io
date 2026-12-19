@@ -7,6 +7,7 @@
   var T = {
     es: {
       industries: [
+        { key: "restaurant", label: "Restaurante", name: "Restaurante La Brasa", city: "Valledupar", hours: "Lun–Dom 11:30 a.m. – 10:30 p.m.", services: "Reservas de mesa, domicilios por WhatsApp, platos a la parrilla, eventos y cumpleaños", noun: "reserva", book: "reservar una mesa", slotNoun: "fecha y hora de la reserva", chips: ["Quiero reservar mesa para 4 hoy a las 8 pm", "¿Tienen domicilio y cuál es la carta?", "¿Hacen reservas para cumpleaños de 15 personas?", "¿Cuál es su horario y dónde quedan?", "Quiero pedir 2 hamburguesas y 2 limonadas a domicilio, pago por Bre-B"] },
         { key: "hotel", label: "🏨 Hotel boutique / turismo", name: "Hotel Casa del Parque", city: "Santa Marta", hours: "Recepción 24 horas · check-in desde 3:00 p. m.", services: "Habitación estándar desde $180.000 COP la noche; suite con desayuno incluido", noun: "reserva", book: "reservar", slotNoun: "fecha de llegada" },
         { key: "law", label: "⚖️ Firma de abogados", name: "Martínez & Asociados Abogados", city: "Valledupar", hours: "Lun–Vie 8:00 a. m. – 6:00 p. m.", services: "Primera asesoría según el área: laboral, familia, civil o comercial", noun: "asesoría", book: "agendar una asesoría", slotNoun: "horario para la asesoría" },
         { key: "auto", label: "🚗 Taller automotriz", name: "Taller MotorPro", city: "Barranquilla", hours: "Lun–Sáb 7:30 a. m. – 5:30 p. m.", services: "Cambio de aceite, revisión técnico-mecánica, frenos y diagnóstico", noun: "cita", book: "agendar la revisión", slotNoun: "horario para la revisión" },
@@ -17,7 +18,7 @@
         { key: "otro", label: "🛠️ Otro negocio de servicios", name: "Mi Negocio", city: "Valledupar", hours: "Lun–Sáb 8:00 a. m. – 6:00 p. m.", services: "", noun: "cita", book: "agendar", slotNoun: "horario" }
       ],
       slots: ["mañana a las 9:00 a. m.", "mañana a las 3:00 p. m.", "pasado mañana a las 10:00 a. m."],
-      status: { none: "Sin conversación", new: "Nuevo", qualified: "Calificado", booked: "Agendado", urgent: "Urgente · avisado", human: "Pasar a persona", cancelled: "Cancelación solicitada" },
+      status: { none: "Sin conversación", new: "Nuevo", qualified: "Calificado", booked: "Agendado", urgent: "Urgente · avisado", human: "Pasar a persona", cancelled: "Cancelación solicitada", requested: "Reserva solicitada", order: "Pedido en curso", manager: "Evento · seguimiento del encargado" },
       urg: { low: "Normal", high: "Alta · urgente" },
       welcome: function (b) { return "¡Hola! Gracias por escribir a " + b + ". Soy el asistente virtual y le respondo al instante. ¿En qué le puedo ayudar hoy?"; },
       chips: ["¿Cuánto cuesta?", "¿Tienen disponibilidad mañana?", "Es urgente, necesito ayuda hoy", "¿Cuál es su horario?", "Quiero hablar con una persona", "Necesito cancelar mi cita", "Soy Laura, quiero agendar"],
@@ -32,6 +33,7 @@
     },
     en: {
       industries: [
+        { key: "restaurant", label: "Restaurant", name: "Oak & Ember Bistro", city: "Austin, TX", hours: "Daily 11:00 AM – 10:30 PM", services: "Table reservations, takeout & delivery orders, menu & dietary info, private group dining", noun: "reservation", book: "book a table", slotNoun: "reservation date & time", chips: ["Book a table for 4 tonight at 7:30 PM", "Do you offer takeout or delivery?", "Private table for 12 this Saturday", "What are your hours and where are you located?", "Order 2 classic burgers and 2 lemonades for delivery"] },
         { key: "plumbing", label: "🚰 Plumbing", name: "Summit Plumbing Co.", city: "Austin, TX", hours: "Mon–Sat 7:00 AM – 6:00 PM · emergency line after hours", services: "Drain cleaning, leak repair, water heater service and installs", noun: "visit", book: "book a visit", slotNoun: "visit time" },
         { key: "hvac", label: "❄️ HVAC", name: "BlueAir Heating & Cooling", city: "Phoenix, AZ", hours: "Mon–Sat 7:00 AM – 7:00 PM · emergency line after hours", services: "AC repair, tune-ups, installations and indoor air quality", noun: "visit", book: "book a service visit", slotNoun: "visit time" },
         { key: "roofing", label: "🏠 Roofing", name: "IronPeak Roofing", city: "Denver, CO", hours: "Mon–Fri 8:00 AM – 5:00 PM", services: "Roof inspections, leak repair, storm damage and replacements", noun: "inspection", book: "book an inspection", slotNoun: "inspection time" },
@@ -42,7 +44,7 @@
         { key: "other", label: "🛠️ Other service business", name: "My Business", city: "Your city", hours: "Mon–Sat 8:00 AM – 6:00 PM", services: "", noun: "appointment", book: "book an appointment", slotNoun: "time" }
       ],
       slots: ["tomorrow at 9:00 AM", "tomorrow at 3:00 PM", "the day after tomorrow at 10:00 AM"],
-      status: { none: "No conversation yet", new: "New", qualified: "Qualified", booked: "Booked", urgent: "Urgent · flagged", human: "Hand off to person", cancelled: "Cancellation requested" },
+      status: { none: "No conversation yet", new: "New", qualified: "Qualified", booked: "Booked", urgent: "Urgent · flagged", human: "Hand off to person", cancelled: "Cancellation requested", requested: "Reservation requested", order: "Order in progress", manager: "Event · manager follow-up" },
       urg: { low: "Normal", high: "High · urgent" },
       welcome: function (b) { return "Hi! Thanks for contacting " + b + ". I'm the virtual assistant and I reply right away. How can I help you today?"; },
       chips: ["How much does it cost?", "Do you have availability tomorrow?", "It's an emergency, I need help today", "What are your hours?", "I want to talk to a person", "I need to cancel my appointment", "This is Sarah, I'd like to book"],
@@ -104,7 +106,7 @@
   }
   function applyPreset(i) {
     cfg = { name: i.name, city: i.city, industry: i.key, hours: i.hours, services: i.services };
-    syncInputs(); saveCfg(); renderPresets(); resetConversation();
+    syncInputs(); saveCfg(); renderPresets(); resetConversation(); renderChips();
   }
   function syncInputs() {
     $("cfgName").value = cfg.name; $("cfgCity").value = cfg.city; $("cfgIndustry").value = cfg.industry;
@@ -151,7 +153,7 @@
 
   /* ---------- Lead card ---------- */
   function resetLead() {
-    lead = { name: "", need: "", urgency: "", slot: "", status: "none", offered: [], pending: "", cancelType: "" };
+    lead = { name: "", need: "", urgency: "", slot: "", status: "none", offered: [], pending: "", cancelType: "", party: 0, day: "", time: "", kind: "", pay: "", addr: false, items: false };
   }
   function renderLead() {
     $("leadName").textContent = lead.name || "—";
@@ -253,6 +255,571 @@
     if (lead.status === "none" || lead.status === "new") lead.status = "qualified";
   }
 
+
+  /* ---------- Restaurant vertical ---------- */
+  function isRestaurant() { return cfg.industry === "restaurant"; }
+  var RR = LANG === "es" ? {
+    event: /\b(evento|eventos|grupo|grupos|grupo grande|privad\w*|catering|celebraci\w*|aniversario|despedida|empresarial|salon privado)\b/,
+    delivery: /\b(domicilio|domicilios|pedido|pedidos|pedir|pid\w*|llevar|para llevar|enviar|envio|envios|delivery|rappi|recoger)\b/,
+    menu: /\b(menu|carta|plato|platos|vegano|vegana|veganos|vegetarian\w*|sin gluten|gluten|bebidas|postre|postres|especial|especiales|especialidad|ingredientes|alergi\w*|parrilla)\b/,
+    reserve: /\b(mesa|mesas|reserv\w*|personas|cumpleanos|cena|cenar|almuerzo|almorzar|desayuno|terraza)\b/,
+    parking: /\b(parqueadero|parqueo|estacionamiento|parking|parquear|aparcar)\b/,
+    pay: /\b(bre-?b|efectivo|tarjeta|transferencia|nequi|daviplata|pse|datafono)\b/,
+    addr: /\b(calle|carrera|cra|cll|kra|kr|avenida|av|diagonal|transversal|barrio|conjunto|apartamento|apto|torre|casa|direccion|manzana)\b|\b\d+\s*#\s*\d+/
+  } : {
+    event: /\b(event|events|group|groups|private|catering|celebration|anniversary|birthday party|corporate)\b/,
+    delivery: /\b(delivery|deliver|takeout|take-out|take out|pickup|pick up|pick-up|order|orders|to go|carryout)\b/,
+    menu: /\b(menu|dish|dishes|specials|special|vegan|vegetarian|gluten|dietary|allerg\w*|drinks|dessert|ingredients)\b/,
+    reserve: /\b(table|tables|reserv\w*|book\w*|party of|dinner|lunch|brunch|birthday)\b/,
+    parking: /\b(parking|park|valet)\b/,
+    pay: /\b(card|credit|debit|cash|apple pay|google pay|online)\b/,
+    addr: /\b(street|st|avenue|ave|road|rd|drive|dr|lane|ln|blvd|boulevard|apartment|apt|unit|suite|address|zip)\b|\b\d{2,5}\s+[a-z]+\b/
+  };
+  var NUMW = LANG === "es"
+    ? { dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, veinte: 20 }
+    : { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20 };
+
+  function partyOf(n) {
+    var m = n.match(/\b(\d{1,3})\s*(?:personas|persona|comensales|invitados|people|persons|guests|pax|adultos|adults)\b/)
+      || n.match(/\b(?:para|somos|seremos|serian|party of|table for|group of|for)\s+(\d{1,3})\b(?!\s*(?::|\.|a\.?\s?m|p\.?\s?m|am|pm|mil|pesos|dolares|usd|cop))/)
+      || n.match(/\b(?:mesa|table)\s+(?:para|for)\s+(\d{1,3})\b/);
+    if (m) return Number(m[1]);
+    var words = Object.keys(NUMW).join("|");
+    var w = n.match(new RegExp("\\b(" + words + ")\\s*(?:personas|people|persons|guests|invitados)\\b"))
+      || n.match(new RegExp("\\b(?:para|somos|party of|table for|for)\\s+(" + words + ")\\b"));
+    if (w) return NUMW[w[1]];
+    if (/\b(pareja|dos personas|couple|two of us)\b/.test(n)) return 2;
+    return 0;
+  }
+  function timeOf(raw) {
+    var n = norm(raw);
+    var m = n.match(/\b(?:a las|las|at|around|sobre las|hacia las)?\s*(\d{1,2})(?::(\d{2}))?\s*(a\.?\s?m\.?|p\.?\s?m\.?)(?![a-z])/);
+    var h, mm = "00", ap = "";
+    if (m) { h = Number(m[1]); mm = m[2] || "00"; ap = /p/.test(m[3]) ? "pm" : "am"; }
+    else {
+      m = n.match(/\b(?:a las|las|at|around)\s+(\d{1,2})(?::(\d{2}))?\b/);
+      if (!m) {
+        if (/\b(mediodia|noon)\b/.test(n)) return LANG === "es" ? "12:00 m." : "12:00 PM";
+        return "";
+      }
+      h = Number(m[1]); mm = m[2] || "00";
+      ap = (h >= 1 && h <= 11) ? "pm" : "am";
+      if (/\b(manana temprano|desayuno|breakfast|morning)\b/.test(n)) ap = "am";
+    }
+    if (h < 1 || h > 12) return "";
+    if (LANG === "es") return h + ":" + mm + (ap === "pm" ? " p. m." : " a. m.");
+    return h + ":" + mm + (ap === "pm" ? " PM" : " AM");
+  }
+  function peopleWord(k) { return LANG === "es" ? k + (k === 1 ? " persona" : " personas") : "party of " + k; }
+  function whenText() {
+    var d = lead.day, t = lead.time;
+    if (LANG === "es") return [d, t ? "a las " + t : ""].filter(Boolean).join(" ");
+    return [d, t ? "at " + t : ""].filter(Boolean).join(" ");
+  }
+  function captureWhen(n, raw) {
+    var d = dayHint(n); if (d) lead.day = d;
+    if (!d && /\b(tonight|esta noche|noche)\b/.test(n) && !lead.day) lead.day = LANG === "es" ? "hoy" : "tonight";
+    var t = timeOf(raw); if (t) lead.time = t;
+    var p = partyOf(n); if (p) lead.party = p;
+  }
+  function hh() { var h = hello(); return h ? ", " + h.trim().replace(/,$/, "") : ""; }
+  function typeLabel(kind) {
+    var es = LANG === "es";
+    return kind === "reserva" ? (es ? "Tipo: Reserva de mesa" : "Type: Table reservation")
+      : kind === "pedido" ? (es ? "Tipo: Pedido / Domicilio" : "Type: Order / Takeout & delivery")
+      : (es ? "Tipo: Evento / Grupo" : "Type: Event / Large group");
+  }
+  function refreshRestaurantNeed() {
+    var parts = [typeLabel(lead.kind)];
+    if (lead.party) parts.push(peopleWord(lead.party));
+    var w = whenText(); if (w) parts.push(w);
+    if (lead.kind === "pedido") {
+      if (lead.items) parts.push(LANG === "es" ? "pedido anotado" : "items noted");
+      if (lead.addr) parts.push(LANG === "es" ? "dirección recibida" : "address received");
+      if (lead.pay) parts.push((LANG === "es" ? "pago: " : "payment: ") + lead.pay);
+    }
+    lead.need = parts.join(" · ");
+  }
+  function payOf(n) { var m = n.match(RR.pay); if (!m) return ""; var p = m[1]; if (/bre/.test(p)) return "Bre-B"; return p; }
+
+  function restaurantMissing() {
+    var es = LANG === "es", miss = [];
+    if (!lead.party) miss.push(es ? "cuántas personas" : "how many people");
+    if (!lead.day) miss.push(es ? "qué día" : "which day");
+    if (!lead.time) miss.push(es ? "a qué hora" : "what time");
+    return miss;
+  }
+  function joinList(a) {
+    if (a.length <= 1) return a.join("");
+    return a.slice(0, -1).join(", ") + (LANG === "es" ? " y " : " and ") + a[a.length - 1];
+  }
+
+  function reservationStep(raw, n, first) {
+    var es = LANG === "es";
+    lead.kind = "reserva";
+    captureWhen(n, raw);
+    refreshRestaurantNeed();
+    if (!lead.urgency) lead.urgency = "low";
+    var miss = restaurantMissing();
+    if (miss.length) {
+      lead.status = "requested";
+      lead.pending = "rest_res";
+      var known = [lead.party ? peopleWord(lead.party) : "", whenText()].filter(Boolean).join(", ");
+      return es
+        ? (first ? "¡Con gusto" + hh() + "! Le ayudo a reservar mesa en " + biz() + ". " : "Gracias" + hh() + ". ") + (known ? "Llevo anotado: " + known + ". " : "") + "¿Me indica " + joinList(miss) + (miss.length === 1 && !lead.party ? " sería la mesa" : "") + "?"
+        : (first ? "Happy to help" + hh() + "! I can set up a table at " + biz() + ". " : "Thanks" + hh() + ". ") + (known ? "So far I have: " + known + ". " : "") + "Could you tell me " + joinList(miss) + "?";
+    }
+    var summary = peopleWord(lead.party) + " " + whenText();
+    lead.slot = summary;
+    if (!lead.name) {
+      lead.status = "requested";
+      lead.pending = "rest_res_name";
+      return es
+        ? "¡Perfecto! Tengo disponibilidad para " + summary + " en " + biz() + ". ¿A nombre de quién dejo la reserva?"
+        : "Perfect! I have availability for a " + summary + " at " + biz() + ". What name should I put the reservation under?";
+    }
+    lead.status = "booked";
+    lead.pending = "";
+    return es
+      ? "¡Listo, " + lead.name + "! Dejé solicitada su reserva de mesa para " + summary + " en " + biz() + ". El equipo la confirmará por este medio. ¿Desea agregar alguna nota (cumpleaños, silla para bebé, alergias)?"
+      : "All set, " + lead.name + "! I've requested your table for a " + summary + " at " + biz() + ". The team will confirm it here. Anything to add (birthday, high chair, allergies)?";
+  }
+
+  function orderStep(raw, n, first) {
+    var es = LANG === "es";
+    lead.kind = "pedido";
+    if (!lead.urgency) lead.urgency = "low";
+    var pickup = /\b(llevar|recoger|pickup|pick up|pick-up|to go)\b/.test(n);
+    if (pickup) lead.pickup = true;
+    var question = /\?|¿|\b(tienen|hacen|manejan|ofrecen|do you|can i|is there)\b/.test(n);
+    var pm = payOf(n); if (pm) lead.pay = pm;
+    if (RR.addr.test(n) && !first) lead.addr = true;
+    if (RR.addr.test(n) && first && /\d/.test(n)) lead.addr = true;
+    if (!first && !pm && !RR.addr.test(n) && !question) lead.items = true;
+    if (first && !question && /\b(quiero|quisiera|me gustaria|deme|i want|i'd like|i would like)\b/.test(n) && n.split(/\s+/).length > 4) lead.items = true;
+    if (first && RR.menu.test(n) && question) { /* menu + delivery question */ }
+    refreshRestaurantNeed();
+    var sv = services();
+    if (first && question) {
+      lead.status = lead.status === "new" ? "qualified" : lead.status;
+      lead.pending = "rest_order";
+      var menuPart = RR.menu.test(n)
+        ? (es ? (sv ? " En " + biz() + " ofrecemos: " + sv + "." : "") + " La carta completa con precios se la comparte el equipo por aquí." : (sv ? " At " + biz() + " we offer: " + sv + "." : "") + " The team can share the full menu with prices right here.")
+        : "";
+      return es
+        ? "¡Sí" + hh() + "! " + biz() + " recibe pedidos para domicilio y para recoger." + menuPart + " ¿Qué desea pedir? Si es domicilio, indíqueme también la dirección de entrega."
+        : "Yes" + hh() + "! " + biz() + " takes takeout and delivery orders." + menuPart + " What would you like to order? If it's for delivery, please include the delivery address.";
+    }
+    var miss = [];
+    if (!lead.items) miss.push(es ? "qué desea pedir" : "what you'd like to order");
+    if (!lead.addr && !lead.pickup) miss.push(es ? "la dirección de entrega (o si prefiere recoger)" : "the delivery address (or if you'd like pickup)");
+    if (!lead.pay) miss.push(es ? "cómo desea pagar (Bre-B, efectivo o tarjeta)" : "how you'd like to pay (card or cash at pickup)");
+    if (miss.length) {
+      lead.status = "order";
+      lead.pending = "rest_order";
+      return es
+        ? (first ? "¡Con gusto" + hh() + "! Tomo su pedido para " + biz() + ". " : "Anotado" + hh() + ". ") + "¿Me indica " + joinList(miss) + "?"
+        : (first ? "Happy to help" + hh() + "! I'll take your order for " + biz() + ". " : "Got it" + hh() + ". ") + "Could you tell me " + joinList(miss) + "?";
+    }
+    lead.status = "booked";
+    lead.pending = "rest_order_confirm";
+    lead.slot = lead.pickup ? (es ? "Para recoger en el restaurante" : "Pickup at the restaurant") : (es ? "Domicilio a la dirección indicada" : "Delivery to the address provided");
+    refreshRestaurantNeed();
+    return es
+      ? "¡Gracias" + hh() + "! Su pedido quedó registrado para " + biz() + " (" + (lead.pickup ? "para recoger" : "domicilio") + ", pago con " + lead.pay + "). El equipo le confirma el valor total y el tiempo estimado por este medio." + (lead.name ? "" : " ¿A nombre de quién lo dejo?")
+      : "Thank you" + hh() + "! Your order is logged with " + biz() + " (" + (lead.pickup ? "pickup" : "delivery") + ", paying by " + lead.pay + "). The team will confirm the total and estimated time here." + (lead.name ? "" : " What name should I put it under?");
+  }
+
+  function eventStep(raw, n, first) {
+    var es = LANG === "es";
+    lead.kind = "evento";
+    captureWhen(n, raw);
+    refreshRestaurantNeed();
+    lead.status = "manager";
+    if (!lead.urgency) lead.urgency = "low";
+    var miss = [];
+    if (!lead.party) miss.push(es ? "cuántas personas serían" : "how many guests");
+    if (!lead.day) miss.push(es ? "qué fecha tienen en mente" : "which date you have in mind");
+    if (miss.length && first) {
+      lead.pending = "rest_event";
+      return es
+        ? "¡Claro" + hh() + "! En " + biz() + " organizamos eventos, cumpleaños y grupos." + (lead.party ? " Anoté " + peopleWord(lead.party) + "." : "") + " ¿Me indica " + joinList(miss) + "? Así el encargado le prepara una propuesta."
+        : "Of course" + hh() + "! " + biz() + " hosts events, birthdays and group dining." + (lead.party ? " Noted: " + peopleWord(lead.party) + "." : "") + " Could you tell me " + joinList(miss) + "? That way the manager can prepare a proposal.";
+    }
+    if (miss.length && !first && lead.pending === "rest_event") {
+      return es ? "Gracias. ¿Me indica " + joinList(miss) + "?" : "Thanks. Could you tell me " + joinList(miss) + "?";
+    }
+    lead.pending = lead.name ? "" : "rest_event_name";
+    lead.slot = [lead.party ? peopleWord(lead.party) : "", whenText()].filter(Boolean).join(" · ") || "—";
+    return es
+      ? "¡Excelente! Dejé registrada su solicitud de evento en " + biz() + (lead.party ? " para " + peopleWord(lead.party) : "") + (whenText() ? ", " + whenText() : "") + ". El encargado le hará seguimiento por este medio con disponibilidad y opciones." + (lead.name ? "" : " ¿A nombre de quién la registro y a qué número le contactamos?")
+      : "Great! I've logged your event request at " + biz() + (lead.party ? " for a " + peopleWord(lead.party) : "") + (whenText() ? ", " + whenText() : "") + ". The manager will follow up here with availability and options." + (lead.name ? "" : " What name should I put it under, and what's the best number to reach you?");
+  }
+
+  function menuReply(n) {
+    var es = LANG === "es", sv = services();
+    markQualified();
+    if (!lead.kind) lead.need = (es ? "Consulta de menú / carta" : "Menu inquiry") + ": " + shortNeed(lead.lastRaw || "");
+    var diet = /\b(vegano|vegana|veganos|vegetarian\w*|gluten|alergi\w*|vegan|dietary|allerg\w*)\b/.test(n);
+    if (es) {
+      return (sv ? "En " + biz() + " ofrecemos: " + sv + ". " : "Con gusto le comparto la carta de " + biz() + ". ") +
+        (diet ? "Si tiene alguna restricción alimentaria, dígamela y el equipo le confirma las opciones adecuadas. " : "Si desea, el equipo le envía la carta completa con precios por aquí. ") +
+        "¿Quiere reservar una mesa o hacer un pedido a domicilio?";
+    }
+    return (sv ? "At " + biz() + " we offer: " + sv + ". " : "Happy to share the menu at " + biz() + ". ") +
+      (diet ? "If you have any dietary restrictions, let me know and the team will confirm suitable options. " : "The team can send the full menu with prices right here. ") +
+      "Would you like to reserve a table or place a takeout order?";
+  }
+
+  function restaurantRespond(raw, n) {
+    var es = LANG === "es";
+    lead.lastRaw = raw;
+    var p = lead.pending || "";
+    var gotItems = ingestOrder(raw, n);
+    if (gotItems || (p === "rest_receipt" && order.active && !RX.greet.test(n) && !RR.reserve.test(n) && !RX.hours.test(n) && !RX.location.test(n) && !RR.menu.test(n))) {
+      var rr = receiptOrderReply();
+      renderOrder();
+      return rr;
+    }
+
+    // Follow-ups
+    if (p === "rest_res" || p === "rest_res_name") {
+      if (p === "rest_res_name" && !lead.name) {
+        var guess = raw.trim().replace(/^(a nombre de|mi nombre es|soy|es|under|name is|it's|it is|for)\s+/i, "").replace(/[.,!]/g, "");
+        if (/^[A-Za-zÁÉÍÓÚÑáéíóúñ ]{2,40}$/.test(guess) && guess.split(/\s+/).length <= 3) lead.name = cap(guess);
+      }
+      if (p === "rest_res_name" && lead.name) {
+        captureWhen(n, raw);
+        lead.status = "booked"; lead.pending = "";
+        refreshRestaurantNeed();
+        return es
+          ? "¡Listo, " + lead.name + "! Dejé solicitada su reserva de mesa para " + peopleWord(lead.party) + " " + whenText() + " en " + biz() + ". El equipo la confirmará por este medio. ¿Desea agregar alguna nota?"
+          : "All set, " + lead.name + "! I've requested your table for a " + peopleWord(lead.party) + " " + whenText() + " at " + biz() + ". The team will confirm it here. Anything you'd like to add?";
+      }
+      return reservationStep(raw, n, false);
+    }
+    if (p === "rest_order") return orderStep(raw, n, false);
+    if (p === "rest_order_confirm") {
+      lead.pending = "";
+      if (!lead.name) {
+        var g2 = raw.trim().replace(/^(a nombre de|mi nombre es|soy|es|under|name is|it's|it is)\s+/i, "").replace(/[.,!]/g, "");
+        if (/^[A-Za-zÁÉÍÓÚÑáéíóúñ ]{2,40}$/.test(g2) && g2.split(/\s+/).length <= 3 && !/\d/.test(g2)) lead.name = cap(g2);
+      }
+      return es
+        ? "Gracias" + hh() + ". Su pedido está en manos del equipo de " + biz() + ", que le confirmará por este medio. ¿Algo más?"
+        : "Thanks" + hh() + ". Your order is with the " + biz() + " team, who will confirm it here. Anything else?";
+    }
+    if (p === "rest_event") return eventStep(raw, n, false);
+    if (p === "rest_event_name") {
+      lead.pending = "";
+      if (!lead.name) {
+        var g3 = raw.trim().replace(/^(a nombre de|mi nombre es|soy|es|under|name is|it's|it is)\s+/i, "").split(/[,.]/)[0];
+        if (/^[A-Za-zÁÉÍÓÚÑáéíóúñ ]{2,40}$/.test(g3)) lead.name = cap(g3.trim());
+      }
+      return es
+        ? "Gracias" + hh() + ". El encargado de " + biz() + " le contactará por este medio para confirmar los detalles del evento."
+        : "Thank you" + hh() + ". The manager at " + biz() + " will contact you here to confirm the event details.";
+    }
+
+    // Hours / location / parking
+    if (RX.location.test(n) || RX.hours.test(n) || RR.parking.test(n)) {
+      var parts = [];
+      if (RX.hours.test(n) || (!RX.location.test(n) && !RR.parking.test(n))) parts.push(es ? "nuestro horario es: " + hours() : "our hours are: " + hours());
+      if (RX.location.test(n)) parts.push(es ? biz() + " está en " + city() + "; el equipo le comparte la dirección exacta y cómo llegar" : biz() + " is in " + city() + "; the team can share the exact address and directions");
+      if (RR.parking.test(n)) parts.push(es ? "sobre parqueadero, el equipo le confirma las opciones disponibles cerca" : "for parking, the team can confirm the options available nearby");
+      return cap(parts.join(es ? ". Además, " : ". Also, ")) + (es ? ". ¿Desea reservar una mesa o hacer un pedido?" : ". Would you like to reserve a table or place an order?");
+    }
+
+    var ev = RR.event.test(n) || (/\b(?:cumpleanos|birthday)\b/.test(n) && partyOf(n) >= 8) || (partyOf(n) >= 10 && !RR.delivery.test(n));
+    if (ev) return eventStep(raw, n, true);
+    if (RR.delivery.test(n)) return orderStep(raw, n, true);
+    if (RR.menu.test(n) || RX.price.test(n)) return menuReply(n);
+    if (RR.reserve.test(n) || dayHint(n) || timeOf(raw) || RX.book.test(n)) return reservationStep(raw, n, true);
+    if (RX.thanks.test(n)) return es ? "¡Con gusto! En " + biz() + " estamos para atenderle. ¿Desea reservar una mesa o hacer un pedido?" : "You're welcome! The team at " + biz() + " is happy to help. Would you like to reserve a table or place an order?";
+    if (RX.bye.test(n)) return es ? "¡Hasta luego! Gracias por escribir a " + biz() + "." : "Goodbye! Thanks for contacting " + biz() + ".";
+    if (RX.greet.test(n)) return es
+      ? "¡Hola" + hh() + "! Le damos la bienvenida a " + biz() + " en " + city() + ". Puedo ayudarle con reservas de mesa, domicilios, la carta, eventos y horarios. ¿Qué necesita?"
+      : "Hi" + hh() + "! Welcome to " + biz() + " in " + city() + ". I can help with table reservations, takeout and delivery, the menu, events and hours. What do you need?";
+    // Unknown: offer the restaurant options
+    markQualified();
+    if (!lead.need) lead.need = shortNeed(raw);
+    return es
+      ? "Gracias por escribir a " + biz() + hh() + ". Anoté: “" + shortNeed(raw) + "”. ¿Desea reservar una mesa, hacer un pedido a domicilio o consultar la carta? Si prefiere hablar con una persona, dígamelo."
+      : "Thanks for contacting " + biz() + hh() + ". I noted: “" + shortNeed(raw) + "”. Would you like to reserve a table, place a takeout order or check the menu? If you'd rather talk to a person, just say so.";
+  }
+
+
+  /* ---------- Restaurant: menu, order intake & simple receipt ---------- */
+  var MENU_DEFAULT = LANG === "es" ? [
+    { name: "Hamburguesa clásica", price: 24000, alias: /\bhamburguesas?\b|\bburgers?\b/ },
+    { name: "Churrasco 300g", price: 38000, alias: /\bchurrascos?\b/ },
+    { name: "Pechuga a la plancha", price: 28000, alias: /\bpechugas?\b/ },
+    { name: "Limonada natural", price: 8000, alias: /\blimonadas?\b/ }
+  ] : [
+    { name: "Classic Burger", price: 14, alias: /\b(?:classic )?burgers?\b|\bhamburgers?\b/ },
+    { name: "Ribeye Steak", price: 28, alias: /\bribeyes?\b|\brib eye\b|\bsteaks?\b/ },
+    { name: "Grilled Chicken", price: 19, alias: /\b(?:grilled )?chicken\b/ },
+    { name: "Fresh Lemonade", price: 4, alias: /\blemonades?\b/ }
+  ];
+  var DELIVERY_DEFAULT = LANG === "es" ? 6000 : 5;
+  var menu = MENU_DEFAULT.map(function (m) { return { name: m.name, price: m.price, alias: m.alias }; });
+  var order = { num: 1042, qty: [0, 0, 0, 0], fee: DELIVERY_DEFAULT, mode: "", address: "", pay: "", customer: "", active: false, when: null };
+  var QWORDS = LANG === "es"
+    ? { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10 }
+    : { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+
+  function moneyR(v) {
+    v = Math.round((Number(v) || 0) * 100) / 100;
+    if (LANG === "es") return "$" + Math.round(v).toLocaleString("es-CO") + " COP";
+    return "$" + v.toLocaleString("en-US", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  }
+  function parsePrice(s) {
+    s = String(s || "").replace(/[^\d.,]/g, "");
+    if (LANG === "es") s = s.replace(/\./g, "").replace(",", ".");
+    else s = s.replace(/,/g, "");
+    var v = Number(s); return Number.isFinite(v) && v >= 0 ? v : 0;
+  }
+  function qtyBefore(n, idx) {
+    var before = n.slice(Math.max(0, idx - 22), idx);
+    var m = before.match(/(\d{1,2})\s*(?:x\s*)?$/);
+    if (m) return Math.max(1, Math.min(50, Number(m[1])));
+    m = before.match(/\b([a-z]+)\s+(?:x\s*)?$/);
+    if (m && QWORDS[m[1]]) return QWORDS[m[1]];
+    return 1;
+  }
+  function detectMenuItems(n) {
+    var found = [];
+    menu.forEach(function (m, i) {
+      var rx = m.alias;
+      if (!rx) {
+        var base = norm(m.name).split(/\s+/)[0].replace(/[^a-z]/g, "");
+        if (base.length < 3) return;
+        rx = new RegExp("\\b" + base + "s?\\b");
+      }
+      var mm = rx.exec(n);
+      if (mm) found.push({ i: i, qty: qtyBefore(n, mm.index) });
+    });
+    return found;
+  }
+  function extractAddress(raw) {
+    var m = raw.match(/\b((?:calle|carrera|cra\.?|cll\.?|kr\.?|kra\.?|avenida|av\.?|diagonal|transversal|transv\.?|dg\.?)\s*[^,.;]*?(?:\s*(?:#|no\.?|n°)\s*[\d\w\s-]+)?(?:\s*,\s*(?:apto|apartamento|torre|casa|barrio|interior|int)\.?\s*[\w\d-]+)?)(?=\s*(?:,|\.| pago| y pago| con pago|$))/i);
+    if (m && /\d/.test(m[1])) return m[1].trim();
+    if (LANG !== "es") {
+      var e = raw.match(/\b(?:to|at|deliver to|address:?)\s+(\d{1,6}\s+[A-Za-z0-9 .'-]+?(?:street|st|avenue|ave|road|rd|drive|dr|lane|ln|blvd|boulevard|way|court|ct)\b\.?(?:\s*,?\s*(?:apt|unit|suite|#)\s*[\w-]+)?)/i);
+      if (e) return e[1].trim();
+    }
+    return "";
+  }
+  function payLabel(n) {
+    var m = n.match(RR.pay); if (!m) return "";
+    var p = m[1];
+    if (/bre/.test(p)) return "Bre-B";
+    if (/efectivo|cash/.test(p)) return LANG === "es" ? "Efectivo" : "Cash";
+    if (/transfer|nequi|daviplata|pse/.test(p)) return LANG === "es" ? "Transferencia" : "Transfer";
+    if (/tarjeta|card|datafono|apple|google|debit|credit|online/.test(p)) return LANG === "es" ? "Tarjeta" : "Card";
+    return cap(p);
+  }
+  function orderHasItems() { return order.qty.some(function (q) { return q > 0; }); }
+  function orderSubtotal() { return order.qty.reduce(function (s, q, i) { return s + q * (menu[i] ? menu[i].price : 0); }, 0); }
+  function orderTotal() { return orderSubtotal() + (order.mode === "delivery" ? order.fee : 0); }
+  function orderLines() { return order.qty.map(function (q, i) { return { q: q, m: menu[i] }; }).filter(function (x) { return x.q > 0 && x.m; }); }
+
+  // Called for every customer message while the restaurant preset is active.
+  function ingestOrder(raw, n) {
+    var items = detectMenuItems(n);
+    var addr = extractAddress(raw);
+    var pay = payLabel(n);
+    var wantsDelivery = /\b(domicilio|domicilios|delivery|deliver|enviar|envio|a la casa)\b/.test(n) || !!addr;
+    var wantsPickup = /\b(recoger|para llevar|pickup|pick up|pick-up|to go|carryout)\b/.test(n);
+    if (!items.length && !(order.active && (addr || pay || wantsPickup))) return false;
+    if (!order.active) { order.active = true; order.when = new Date(); }
+    items.forEach(function (it) { order.qty[it.i] = it.qty; });
+    if (addr) { order.address = addr; order.mode = "delivery"; }
+    else if (wantsPickup && !wantsDelivery) order.mode = "pickup";
+    else if (wantsDelivery) order.mode = "delivery";
+    if (pay) order.pay = pay;
+    return items.length > 0;
+  }
+  function receiptMissing() {
+    var es = LANG === "es", miss = [];
+    if (!orderHasItems()) miss.push(es ? "qué desea pedir" : "what you'd like to order");
+    if (!order.mode) miss.push(es ? "si es a domicilio o para recoger" : "whether it's for delivery or pickup");
+    if (order.mode === "delivery" && !order.address) miss.push(es ? "la dirección de entrega" : "the delivery address");
+    if (!order.pay) miss.push(es ? "cómo desea pagar (Bre-B, efectivo, transferencia o tarjeta)" : "how you'd like to pay (card or cash)");
+    return miss;
+  }
+  function orderSummaryShort() {
+    return orderLines().map(function (x) { return x.q + " × " + x.m.name; }).join(", ");
+  }
+  function receiptOrderReply() {
+    var es = LANG === "es";
+    lead.kind = "pedido";
+    if (!lead.urgency) lead.urgency = "low";
+    var miss = receiptMissing();
+    var lines = orderSummaryShort();
+    var modeTxt = order.mode === "delivery" ? (es ? "domicilio" + (order.address ? " a " + order.address : "") : "delivery" + (order.address ? " to " + order.address : "")) : order.mode === "pickup" ? (es ? "para recoger" : "pickup") : "";
+    lead.need = typeLabel("pedido") + (lines ? " · " + lines : "") + (modeTxt ? " · " + modeTxt : "") + (order.pay ? (es ? " · pago: " : " · payment: ") + order.pay : "");
+    lead.slot = modeTxt ? cap(modeTxt) : "—";
+    if (miss.length) {
+      lead.status = "order"; lead.pending = "rest_receipt";
+      return es
+        ? "¡Con gusto" + hh() + "! " + (lines ? "Anoté: " + lines + " (" + moneyR(orderSubtotal()) + "). " : "Tomo su pedido para " + biz() + ". ") + "¿Me indica " + joinList(miss) + "?"
+        : "Happy to help" + hh() + "! " + (lines ? "Noted: " + lines + " (" + moneyR(orderSubtotal()) + "). " : "I'll take your order for " + biz() + ". ") + "Could you tell me " + joinList(miss) + "?";
+    }
+    lead.status = "booked"; lead.pending = "rest_order_confirm";
+    var total = moneyR(orderTotal());
+    return es
+      ? "¡Listo" + hh() + "! Su pedido #" + "BR-" + order.num + " quedó registrado: " + lines + (order.mode === "delivery" ? ", domicilio " + moneyR(order.fee) : ", para recoger") + ". Total: " + total + ", pago con " + order.pay + ". Generé el comprobante del pedido; el equipo de " + biz() + " lo confirma por este medio."
+      : "All set" + hh() + "! Your order #BR-" + order.num + " is logged: " + lines + (order.mode === "delivery" ? ", delivery " + moneyR(order.fee) : ", pickup") + ". Total: " + total + ", paying by " + order.pay + ". I've generated the order receipt; the " + biz() + " team will confirm it here.";
+  }
+
+  function receiptDate() {
+    var d = order.when || new Date();
+    try { return d.toLocaleString(LANG === "es" ? "es-CO" : "en-US", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return d.toLocaleString(); }
+  }
+  function receiptText(forWhatsApp) {
+    var es = LANG === "es";
+    var b = forWhatsApp ? "*" : "";
+    var L = [];
+    L.push(b + (es ? "🧾 COMPROBANTE / CUENTA DE COBRO SIMPLE" : "🧾 ORDER RECEIPT / BILL SUMMARY") + b);
+    L.push((es ? "Pedido #" : "Order #") + "BR-" + order.num + " · " + receiptDate());
+    L.push(biz() + " · " + city());
+    L.push((es ? "Cliente: " : "Customer: ") + (order.customer || lead.name || "—"));
+    L.push((es ? "Entrega: " : "Fulfillment: ") + (order.mode === "delivery" ? (es ? "Domicilio" : "Delivery") + (order.address ? " · " + order.address : "") : order.mode === "pickup" ? (es ? "Para recoger en el restaurante" : "Pickup at the restaurant") : "—"));
+    L.push("");
+    orderLines().forEach(function (x) { L.push(x.q + " × " + x.m.name + " = " + moneyR(x.q * x.m.price)); });
+    if (!orderHasItems()) L.push(es ? "(sin productos todavía)" : "(no items yet)");
+    L.push((es ? "Subtotal: " : "Subtotal: ") + moneyR(orderSubtotal()));
+    if (order.mode === "delivery") L.push((es ? "Domicilio: " : "Delivery: ") + moneyR(order.fee));
+    L.push(b + "TOTAL: " + moneyR(orderTotal()) + b);
+    L.push((es ? "Pago: " : "Payment: ") + (order.pay || "—"));
+    L.push("");
+    L.push(es ? "Comprobante interno / cuenta de cobro simple (no reemplaza facturación electrónica DIAN)." : "Simple order receipt / bill summary.");
+    return L.join("\n");
+  }
+
+  function buildOrderPanel() {
+    var es = LANG === "es";
+    var aside = document.querySelector(".lead-panel");
+    if (!aside || $("orderPanel")) return;
+    var sec = document.createElement("section");
+    sec.className = "order-panel"; sec.id = "orderPanel"; sec.hidden = true;
+    sec.setAttribute("aria-labelledby", "orderTitle");
+    var pays = es ? ["", "Bre-B", "Efectivo", "Transferencia", "Tarjeta"] : ["", "Card", "Cash", "Transfer"];
+    sec.innerHTML =
+      '<div class="order-head"><h2 id="orderTitle">🧾 ' + (es ? "Comprobante / Facturación simple" : "Order &amp; Simple Receipt") + '</h2></div>' +
+      '<p class="muted-sm">' + (es ? "Escriba el pedido en el chat o ajuste productos y cantidades aquí. El comprobante se arma solo." : "Type the order in the chat or adjust items and quantities here. The receipt builds itself.") + '</p>' +
+      '<div class="menu-edit" id="menuEdit"></div>' +
+      '<div class="order-fields">' +
+        '<div class="field"><label for="ordMode">' + (es ? "Entrega" : "Fulfillment") + '</label><select id="ordMode"><option value="">' + (es ? "Por confirmar" : "To confirm") + '</option><option value="delivery">' + (es ? "Domicilio" : "Delivery") + '</option><option value="pickup">' + (es ? "Para recoger" : "Pickup") + '</option></select></div>' +
+        '<div class="field"><label for="ordFee">' + (es ? "Valor domicilio" : "Delivery fee") + '</label><input type="text" id="ordFee" inputmode="decimal"></div>' +
+        '<div class="field full"><label for="ordAddr">' + (es ? "Dirección de entrega" : "Delivery address") + '</label><input type="text" id="ordAddr" maxlength="120"></div>' +
+        '<div class="field"><label for="ordCustomer">' + (es ? "Cliente" : "Customer") + '</label><input type="text" id="ordCustomer" maxlength="60"></div>' +
+        '<div class="field"><label for="ordPay">' + (es ? "Medio de pago" : "Payment method") + '</label><select id="ordPay">' + pays.map(function (p) { return '<option value="' + p + '">' + (p || "—") + '</option>'; }).join("") + '</select></div>' +
+      '</div>' +
+      '<div class="receipt" id="receiptCard"><div id="receiptPrint">' +
+        '<div class="rc-title" id="rcTitle"></div>' +
+        '<div class="rc-meta" id="rcMeta"></div>' +
+        '<div class="rc-biz" id="rcBiz"></div>' +
+        '<div class="rc-cust" id="rcCust"></div>' +
+        '<table class="rc-table"><tbody id="rcLines"></tbody></table>' +
+        '<div class="rc-pay" id="rcPay"></div>' +
+        '<p class="rc-note" id="rcNote"></p>' +
+      '</div></div>' +
+      '<div class="receipt-actions">' +
+        '<button type="button" class="btn btn-primary btn-sm" id="rcCopy">📲 ' + (es ? "Copiar para WhatsApp" : "Copy for WhatsApp") + '</button>' +
+        '<button type="button" class="btn btn-secondary btn-sm" id="rcDownload">⬇ ' + (es ? "Descargar (.txt)" : "Download (.txt)") + '</button>' +
+        '<button type="button" class="btn btn-secondary btn-sm" id="rcPrint">🖨 ' + (es ? "Imprimir / PDF" : "Print / PDF") + '</button>' +
+        '<button type="button" class="btn btn-secondary btn-sm" id="rcClear">↺ ' + (es ? "Nuevo pedido" : "New order") + '</button>' +
+        '<p class="copy-status" id="rcStatus" role="status" aria-live="polite"></p>' +
+      '</div>';
+    var card = $("leadCard");
+    aside.insertBefore(sec, card ? card.nextSibling : aside.firstChild);
+
+    $("ordMode").addEventListener("change", function () { order.mode = this.value; order.active = true; renderOrder(true); });
+    $("ordFee").addEventListener("input", function () { order.fee = parsePrice(this.value); renderReceipt(); });
+    $("ordAddr").addEventListener("input", function () { order.address = this.value; if (this.value.trim() && !order.mode) { order.mode = "delivery"; $("ordMode").value = "delivery"; } renderReceipt(); });
+    $("ordCustomer").addEventListener("input", function () { order.customer = this.value; renderReceipt(); });
+    $("ordPay").addEventListener("change", function () { order.pay = this.value; renderReceipt(); });
+    $("rcCopy").addEventListener("click", function () {
+      copyText(receiptText(true)).then(function () { $("rcStatus").textContent = es ? "✅ Comprobante copiado. Péguelo en WhatsApp." : "✅ Receipt copied. Paste it into WhatsApp."; }, function () { $("rcStatus").textContent = T.copyFail; });
+    });
+    $("rcDownload").addEventListener("click", function () {
+      var blob = new Blob([receiptText(false)], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = "beaconreply-" + (es ? "comprobante" : "receipt") + "-BR-" + order.num + ".txt"; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      $("rcStatus").textContent = T.downloaded;
+    });
+    $("rcPrint").addEventListener("click", function () {
+      document.body.classList.add("print-receipt");
+      var done = function () { document.body.classList.remove("print-receipt"); window.removeEventListener("afterprint", done); };
+      window.addEventListener("afterprint", done);
+      window.print();
+      setTimeout(done, 1500);
+    });
+    $("rcClear").addEventListener("click", function () { resetOrder(); renderOrder(true); $("rcStatus").textContent = ""; });
+  }
+  function resetOrder() {
+    order.qty = menu.map(function () { return 0; });
+    order.mode = ""; order.address = ""; order.pay = ""; order.customer = ""; order.active = false; order.when = null;
+    order.num += 1;
+  }
+  function renderMenuEdit() {
+    var box = $("menuEdit"); if (!box) return;
+    var es = LANG === "es";
+    box.innerHTML = '<div class="menu-row menu-row-head"><span>' + (es ? "Producto (editable)" : "Item (editable)") + '</span><span>' + (es ? "Precio" : "Price") + '</span><span>' + (es ? "Cant." : "Qty") + '</span></div>';
+    menu.forEach(function (m, i) {
+      var row = document.createElement("div"); row.className = "menu-row";
+      row.innerHTML = '<input type="text" maxlength="40" aria-label="' + (es ? "Nombre del producto" : "Item name") + '" value="' + esc(m.name) + '">' +
+        '<input type="text" inputmode="decimal" aria-label="' + (es ? "Precio" : "Price") + '" value="' + esc(moneyR(m.price)) + '">' +
+        '<span class="qty-ctl"><button type="button" aria-label="−">−</button><output>' + order.qty[i] + '</output><button type="button" aria-label="+">+</button></span>';
+      var ins = row.querySelectorAll("input");
+      ins[0].addEventListener("input", function () { m.name = this.value; m.alias = null; renderReceipt(); });
+      ins[1].addEventListener("change", function () { m.price = parsePrice(this.value); this.value = moneyR(m.price); renderReceipt(); });
+      var btns = row.querySelectorAll(".qty-ctl button");
+      btns[0].addEventListener("click", function () { order.qty[i] = Math.max(0, order.qty[i] - 1); if (orderHasItems() && !order.active) { order.active = true; order.when = new Date(); } renderOrder(); });
+      btns[1].addEventListener("click", function () { order.qty[i] = Math.min(50, order.qty[i] + 1); if (!order.active) { order.active = true; order.when = new Date(); } renderOrder(); });
+      box.appendChild(row);
+    });
+  }
+  function renderReceipt() {
+    if (!$("receiptCard")) return;
+    var es = LANG === "es";
+    $("rcTitle").textContent = es ? "🧾 Comprobante / cuenta de cobro simple" : "🧾 Order receipt / bill summary";
+    $("rcMeta").textContent = (es ? "Pedido #" : "Order #") + "BR-" + order.num + " · " + receiptDate();
+    $("rcBiz").textContent = biz() + " · " + city();
+    $("rcCust").textContent = (es ? "Cliente: " : "Customer: ") + (order.customer || lead.name || "—") + " · " + (es ? "Entrega: " : "Fulfillment: ") +
+      (order.mode === "delivery" ? (es ? "Domicilio" : "Delivery") + (order.address ? " · " + order.address : "") : order.mode === "pickup" ? (es ? "Para recoger" : "Pickup") : "—");
+    var tb = $("rcLines"); tb.innerHTML = "";
+    function tr(a, b, cls) { var r = document.createElement("tr"); if (cls) r.className = cls; r.innerHTML = "<td>" + esc(a) + "</td><td>" + esc(b) + "</td>"; tb.appendChild(r); }
+    orderLines().forEach(function (x) { tr(x.q + " × " + x.m.name, moneyR(x.q * x.m.price)); });
+    if (!orderHasItems()) tr(es ? "(sin productos todavía)" : "(no items yet)", "—", "rc-empty");
+    tr("Subtotal", moneyR(orderSubtotal()));
+    if (order.mode === "delivery") tr(es ? "Domicilio" : "Delivery", moneyR(order.fee));
+    tr("Total", moneyR(orderTotal()), "rc-total");
+    $("rcPay").textContent = (es ? "Pago: " : "Payment: ") + (order.pay || "—");
+    $("rcNote").textContent = es ? "Comprobante interno / cuenta de cobro simple (no reemplaza facturación electrónica DIAN)." : "Simple order receipt / bill summary.";
+  }
+  function renderOrder(rebuildMenu) {
+    var p = $("orderPanel"); if (!p) return;
+    p.hidden = !isRestaurant();
+    if (p.hidden) return;
+    if (rebuildMenu || !$("menuEdit").children.length) renderMenuEdit();
+    else {
+      var outs = $("menuEdit").querySelectorAll(".qty-ctl output");
+      order.qty.forEach(function (q, i) { if (outs[i]) outs[i].textContent = q; });
+    }
+    if (document.activeElement !== $("ordFee")) $("ordFee").value = moneyR(order.fee);
+    $("ordMode").value = order.mode;
+    if (document.activeElement !== $("ordAddr")) $("ordAddr").value = order.address;
+    if (document.activeElement !== $("ordCustomer")) $("ordCustomer").value = order.customer;
+    var sel = $("ordPay");
+    if (order.pay && !Array.prototype.some.call(sel.options, function (o) { return o.value === order.pay; })) { var o = document.createElement("option"); o.value = order.pay; o.textContent = order.pay; sel.appendChild(o); }
+    sel.value = order.pay;
+    renderReceipt();
+  }
+
   function respond(raw) {
     var n = norm(raw);
     var I = ind();
@@ -295,6 +862,11 @@
         ? "Por supuesto" + (h ? ", " + h.trim().replace(/,$/, "") : "") + ". Le paso con una persona del equipo de " + biz() + " en " + city() + ". Mientras tanto, ¿me deja su nombre y qué necesita para que le respondan más rápido?"
         : "Of course" + (h ? ", " + h.trim().replace(/,$/, "") : "") + ". I'll hand you over to a person on the " + biz() + " team in " + city() + ". Meanwhile, could you share your name and what you need so they can reply faster?";
       return reply;
+    }
+
+    // Restaurant vertical (dedicated intents)
+    if (isRestaurant()) {
+      return restaurantRespond(raw, n);
     }
 
     // Urgent
@@ -437,6 +1009,7 @@
       addBubble("bot", reply, t2);
       messages.push({ role: "bot", text: reply, time: t2 });
       renderLead();
+      if (isRestaurant()) renderOrder();
       busy = false;
     }, delay);
   }
@@ -453,6 +1026,9 @@
     renderLead();
     $("copyStatus").textContent = "";
     refreshBizUI();
+    order.qty = menu.map(function () { return 0; });
+    order.mode = ""; order.address = ""; order.pay = ""; order.customer = ""; order.active = false; order.when = null;
+    renderOrder();
   }
   function resetConversationSoft() {
     messages = [];
@@ -496,7 +1072,8 @@
 
   function renderChips() {
     var row = $("suggestRow"); row.innerHTML = "";
-    T.chips.forEach(function (c) {
+    var list = (cfg.industry === "restaurant" && ind().chips) ? ind().chips : T.chips;
+    list.forEach(function (c) {
       var b = document.createElement("button"); b.type = "button"; b.className = "chip chip-suggest"; b.textContent = c;
       b.addEventListener("click", function () { send(c); $("chatInput").focus({ preventScroll: true }); });
       row.appendChild(b);
@@ -519,6 +1096,7 @@
     if (!T.industries.some(function (i) { return i.key === cfg.industry; })) cfg.industry = T.industries[0].key;
     syncInputs();
     renderChips();
+    buildOrderPanel();
     resetConversation();
 
     ["cfgName", "cfgCity", "cfgHours", "cfgServices"].forEach(function (id) {
@@ -532,7 +1110,7 @@
       if (!keepName) { cfg.name = ni.name; }
       if (!cfg.hours || cfg.hours === prev.hours) cfg.hours = ni.hours;
       if (!cfg.services || cfg.services === prev.services) cfg.services = ni.services;
-      syncInputs(); saveCfg(); resetConversation();
+      syncInputs(); saveCfg(); resetConversation(); renderChips();
     });
 
     $("chatForm").addEventListener("submit", function (e) {

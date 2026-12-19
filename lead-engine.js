@@ -17,7 +17,8 @@
     vet:        { leads: 120, missedPct: 25, jobValue: 250,  closeRate: 50, recovery: 40 },
     medspa:     { leads: 80,  missedPct: 25, jobValue: 400,  closeRate: 45, recovery: 40 },
     cleaning:   { leads: 60,  missedPct: 35, jobValue: 600,  closeRate: 35, recovery: 40 },
-    b2b:        { leads: 30,  missedPct: 25, jobValue: 3000, closeRate: 20, recovery: 40 }
+    b2b:        { leads: 30,  missedPct: 25, jobValue: 3000, closeRate: 20, recovery: 40 },
+    restaurant: { leads: 150, missedPct: 25, jobValue: 50,   closeRate: 60, recovery: 40 }
   };
 
   function num(v) { var n = Number(v); return Number.isFinite(n) ? n : 0; }
